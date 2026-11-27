@@ -553,3 +553,79 @@ footer a{color:var(--on-navy);text-decoration:none}
 }
 
 .membership .wrap{width:min(1280px,calc(100% - 36px))}
+
+/* Homepage membership: Haller-style 3-part split (callout | photo | benefits). */
+.membership{padding:52px 0 56px;background:var(--bg)}
+.member-split{
+  display:grid;
+  grid-template-columns:minmax(230px,.85fr) minmax(240px,1fr) minmax(280px,1.2fr);
+  gap:22px;
+  align-items:stretch;
+}
+.member-callout{
+  background:var(--navy);
+  color:var(--on-navy);
+  border-radius:18px;
+  padding:28px 26px 24px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.member-callout .kicker{margin-bottom:10px}
+.member-callout .starting{
+  margin:0;font-size:1.05rem;font-weight:700;color:var(--on-navy-2);
+}
+.member-callout .price{
+  font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.03em;
+  line-height:.9;color:#fff;margin:6px 0 10px;
+  font-size:clamp(3rem,5.5vw,4.4rem);
+}
+.member-callout .price .cadence{
+  font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:600;letter-spacing:0;margin-left:4px;
+  color:var(--gold);
+}
+.member-callout .price-note{margin:0 0 16px;font-size:13px;color:var(--on-navy-2);font-weight:600;line-height:1.4}
+.member-callout .offer{margin:0 0 16px}
+.member-callout .actions{flex-wrap:wrap;margin:0;gap:10px}
+.member-callout .btn{border-radius:6px;min-height:44px}
+.member-callout .btn-outline{
+  background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);
+}
+.member-callout .btn-outline:hover,.member-callout .btn-outline:focus-visible{
+  background:var(--gold);color:var(--navy);border-color:var(--gold);
+}
+
+.member-photo{
+  margin:0;border-radius:18px;overflow:hidden;min-height:280px;
+  box-shadow:var(--shadow);background:var(--navy-2);
+}
+.member-photo img{width:100%;height:100%;object-fit:cover;min-height:280px}
+
+.member-benefits{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:22px 22px 8px;display:flex;flex-direction:column;
+}
+.member-benefits h2{margin:0 0 8px;font-size:clamp(1.25rem,2vw,1.7rem)}
+.member-benefits .intro{color:var(--muted);margin:0 0 14px;font-size:.98rem}
+.benefit-acc{margin:0;padding:0;list-style:none}
+.benefit-acc > li{border-top:1px solid var(--line)}
+.benefit-acc details{padding:4px 0}
+.benefit-acc summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 0;font-weight:700;color:var(--navy);font-size:1.05rem;line-height:1.3;
+}
+.benefit-acc summary::-webkit-details-marker{display:none}
+.benefit-acc summary .more{
+  flex:none;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--fuchsia);border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff;
+}
+.benefit-acc details[open] summary .more{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.benefit-acc .acc-body{padding:0 0 14px;color:var(--ink);font-size:.95rem}
+.benefit-acc .acc-body p{margin:0 0 .7em}
+.benefit-acc .acc-body p:last-child,.benefit-acc .acc-body ul:last-child{margin-bottom:0}
+.benefit-acc .acc-body ul{margin:0;padding:0 0 0 1.1em}
+.benefit-acc .acc-body li{margin:0 0 .35em}
+
+@media (max-width:900px){
+  .member-split{grid-template-columns:1fr;gap:16px}
+  .member-callout{padding:24px 22px 20px}
+  .member-photo img{min-height:220px;height:240px}
+}
