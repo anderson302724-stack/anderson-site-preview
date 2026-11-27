@@ -604,7 +604,7 @@ footer a{color:var(--on-navy);text-decoration:none}
   padding:22px 22px 8px;display:flex;flex-direction:column;
 }
 .member-benefits h2{margin:0 0 8px;font-size:clamp(1.25rem,2vw,1.7rem)}
-.member-benefits .intro{color:var(--muted);margin:0 0 14px;font-size:.98rem}
+.member-benefits .split-copy{color:var(--muted);margin:0 0 14px;font-size:.98rem}
 .benefit-acc{margin:0;padding:0;list-style:none}
 .benefit-acc > li{border-top:1px solid var(--line)}
 .benefit-acc details{padding:4px 0}
