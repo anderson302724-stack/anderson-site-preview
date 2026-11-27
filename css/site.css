@@ -1,5 +1,7 @@
 /* Anderson Mechanical design mocks — shared tokens. Not the live site. */
 :root{
+  --font-body:Inter,system-ui,sans-serif;
+  --font-heading:Montserrat,Inter,system-ui,sans-serif;
   --navy:#0E1B33;
   --navy-2:#0a2540;
   --navy-3:#00437a;
@@ -22,7 +24,7 @@
 html,body{margin:0}
 html{scroll-behavior:auto}
 body{
-  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-family:var(--font-body);
   color:var(--ink);
   background:var(--bg);
   font-size:16px;
@@ -33,8 +35,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--fuchsia-deep)}
 h1,h2,h3,h4{
-  font-family:Fraunces,Georgia,serif;
-  font-weight:600;
+  font-family:var(--font-heading);font-weight:700;
   letter-spacing:-.02em;
   line-height:1.12;
   color:var(--navy);
@@ -105,9 +106,9 @@ nav.primary a{
 .mob-cta .btn{flex:1}
 footer{background:#0A1426;color:var(--on-navy-2);padding:40px 0 24px;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
-footer h3{color:var(--gold);font-size:1rem;font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+footer h3{color:var(--gold);font-size:1rem;font-family:var(--font-heading);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 footer a{color:var(--on-navy);text-decoration:none}
-.phone-lg{font-family:Fraunces,serif;font-size:1.5rem;color:#fff;text-decoration:none;display:inline-block;margin:6px 0}
+.phone-lg{font-family:var(--font-heading);font-weight:700;font-size:1.5rem;color:#fff;text-decoration:none;display:inline-block;margin:6px 0}
 .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:14px;font-size:12px;color:var(--on-navy-2)}
 @media (max-width:760px){
   .menu-btn{display:grid;place-items:center}
@@ -206,10 +207,12 @@ footer a{color:var(--on-navy);text-decoration:none}
       gap:28px;align-items:start;
       padding:16px 0 24px;
     }
-    .hero-copy{padding-top:0;position:relative;z-index:3;max-width:38em}
+    .hero-copy{padding-top:0;position:relative;z-index:3;max-width:20em}
     .hero h1{
-      color:#fff;font-size:clamp(2rem,4.1vw,3.2rem);
-      line-height:1.12;margin:0 0 14px;
+      color:#fff;font-family:var(--font-heading);font-weight:800;
+      font-size:clamp(1.7rem,2.6vw,2.5rem);
+      line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;
+      max-width:13.5ch;
       text-shadow:0 2px 18px rgba(14,27,51,.35);
     }
     .hero .lede{
@@ -226,9 +229,9 @@ footer a{color:var(--on-navy);text-decoration:none}
     .hero-call a:hover,.hero-call a:focus{color:var(--gold)}
     .hero-van{
       position:absolute;z-index:2;pointer-events:none;
-      left:50%;transform:translateX(-52%);
-      bottom:-22px;
-      width:min(400px,38vw);height:auto;
+      left:auto;right:34%;transform:none;
+      bottom:-30px;
+      width:min(330px,28vw);height:auto;
       filter:drop-shadow(0 16px 24px rgba(0,0,0,.45));
     }
     .hero .actions{margin-top:18px}
@@ -271,13 +274,13 @@ footer a{color:var(--on-navy);text-decoration:none}
     #county-george path{fill:#1a3f68}
     #county-mobile path{fill:#204a78}
     #county-baldwin path{fill:#265682}
-    .county text{fill:#fff;font-size:18px;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif;pointer-events:none;paint-order:stroke;stroke:rgba(14,27,51,.35);stroke-width:3}
+    .county text{fill:#fff;font-size:18px;font-weight:800;font-family:var(--font-body);pointer-events:none;paint-order:stroke;stroke:rgba(14,27,51,.35);stroke-width:3}
     .county:hover path,.county:focus-visible path{fill:var(--gold);stroke:var(--navy);stroke-width:3}
     .county:hover text,.county:focus-visible text{fill:var(--navy);stroke:none}
     .county.is-active path{fill:var(--gold);stroke:var(--navy);stroke-width:3}
     .county.is-active text{fill:var(--navy);stroke:none}
     .county:focus-visible{outline:3px solid var(--fuchsia);outline-offset:3px}
-    .water-label{fill:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:"Plus Jakarta Sans",sans-serif}
+    .water-label{fill:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-body)}
     .map-panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);min-height:280px}
     .county-panel[hidden]{display:none}
     .panel-kicker{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fuchsia)}
@@ -293,7 +296,7 @@ footer a{color:var(--on-navy);text-decoration:none}
     .county-panel li a:hover,.county-panel li a:focus{border-color:var(--gold);background:#fff8eb}
     .county-panel .more{font-weight:800;color:var(--fuchsia);text-decoration:none}
     .map-fallback{margin-top:22px}
-    .map-fallback h3{font-size:1rem;margin:0 0 10px;font-family:"Plus Jakarta Sans",sans-serif}
+    .map-fallback h3{font-size:1rem;margin:0 0 10px;font-family:var(--font-body)}
     .map-fallback-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     .map-fallback details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
     .map-fallback summary{cursor:pointer;font-weight:800;color:var(--navy);padding:6px 0}
@@ -327,7 +330,7 @@ footer a{color:var(--on-navy);text-decoration:none}
     .proof .lede{color:var(--on-navy-2);margin:0 0 16px}
     .meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .meter{background:rgba(255,255,255,.06);border:1px solid rgba(255,178,56,.22);border-top:3px solid var(--gold);border-radius:14px;padding:12px 14px}
-    .meter b{display:block;font-family:Fraunces,serif;font-size:1.65rem;color:#fff;line-height:1}
+    .meter b{display:block;font-family:var(--font-heading);font-weight:700;font-size:1.65rem;color:#fff;line-height:1}
     .meter span{display:block;font-size:12px;font-weight:700;color:var(--on-navy-2);margin-top:4px}
 
     .membership{background:var(--bg);padding:36px 0 48px}
@@ -380,7 +383,12 @@ footer a{color:var(--on-navy);text-decoration:none}
     .comm-note{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
     .membership .actions{justify-content:center;margin-top:18px}
 
-    @media (max-width:1000px){
+    @media (max-width:1100px){
+  .header-phone{font-size:1.25rem}
+  .header-ctas{gap:6px;margin-left:0}
+  .header-ctas .btn{padding:8px 10px}
+}
+@media (max-width:1000px){
       .hero .wrap,.intro .wrap,.proof .wrap,.map-layout{grid-template-columns:1fr}
       .plans{grid-template-columns:1fr 1fr}
       .map-fallback-grid{grid-template-columns:1fr 1fr}
@@ -496,7 +504,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 }
 .brand-marks{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .brand-marks li{
-  font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.35rem;
+  font-family:var(--font-heading);font-weight:700;font-size:1.35rem;
   color:var(--navy);letter-spacing:-.02em;line-height:1;
 }
 .brand-marks .day-night{font-style:italic}
@@ -620,7 +628,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 }
 .brand-marks{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .brand-marks li{
-  font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.35rem;
+  font-family:var(--font-heading);font-weight:700;font-size:1.35rem;
   color:var(--navy);letter-spacing:-.02em;line-height:1;
 }
 .brand-marks .day-night{font-style:italic}
@@ -636,7 +644,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 
 @media (max-width:1000px){
   .hero-inner{grid-template-columns:1fr minmax(280px,380px);gap:20px}
-  .hero-van{width:min(400px,42vw)}
+  .hero-van{width:min(300px,32vw);right:30%}
   .brand-strip .wrap{padding-right:min(400px,36%)}
   .book-lower .wrap{grid-template-columns:1fr 1fr}
 }
@@ -776,7 +784,7 @@ footer a{color:var(--on-navy);text-decoration:none}
   margin:0 0 14px;padding:10px 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
 .plan .plan-price .amount{
-  display:block;font-family:Fraunces,Georgia,serif;font-size:1.35rem;font-weight:600;color:var(--navy);letter-spacing:-.02em;
+  display:block;font-family:var(--font-heading);font-weight:700;font-size:1.35rem;font-weight:600;color:var(--navy);letter-spacing:-.02em;
 }
 .plan .plan-price .cadence{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:2px}
 .plan ul{margin:0;padding:0;list-style:none;flex:1}
@@ -873,7 +881,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 }
 .member-price .club{
   margin:0 0 8px;
-  font-family:Fraunces,Georgia,serif;
+  font-family:var(--font-heading);font-weight:700;
   font-weight:500;
   font-size:clamp(1.7rem,3vw,2.35rem);
   letter-spacing:-.02em;
@@ -888,7 +896,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 }
 .member-price .price{
   margin:2px 0 18px;
-  font-family:Fraunces,Georgia,serif;
+  font-family:var(--font-heading);font-weight:700;
   font-weight:600;
   letter-spacing:-.03em;
   line-height:.9;
@@ -992,7 +1000,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 /* Haller-like plan card prices */
 .plan .plan-price{margin:0 0 14px;padding:8px 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .plan .plan-price .amount{
-  font-family:Fraunces,Georgia,serif;font-size:clamp(1.8rem,2.4vw,2.3rem);
+  font-family:var(--font-heading);font-weight:700;font-size:clamp(1.8rem,2.4vw,2.3rem);
   font-weight:600;color:var(--navy);letter-spacing:-.03em;line-height:1;
 }
 .plan .plan-price .cadence{display:inline;font-size:1.05rem;font-weight:700;color:var(--navy);margin-left:4px;vertical-align:0.08em}
