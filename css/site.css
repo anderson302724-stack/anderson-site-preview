@@ -184,25 +184,53 @@ footer a{color:var(--on-navy);text-decoration:none}
 
     .hero{
       position:relative;
-      color:var(--on-navy);
+      color:#fff;
       isolation:isolate;
-      overflow:hidden;
+      overflow:visible;
+      z-index:4;
     }
     .hero::before{
       content:"";
-      position:absolute;inset:0;z-index:-2;
-      background:url(../img/headers/header-van-coast.jpg) center 46%/cover no-repeat;
+      position:absolute;inset:0;z-index:0;
+      background:url(../img/headers/header-coastal-city.jpg) center 42%/cover no-repeat;
     }
     .hero::after{
       content:"";
-      position:absolute;inset:0;z-index:-1;
+      position:absolute;inset:0;z-index:1;
       background:
-        linear-gradient(105deg, rgba(14,27,51,.86) 0%, rgba(14,27,51,.76) 44%, rgba(14,27,51,.58) 100%);
+        linear-gradient(100deg, rgba(14,27,51,.82) 0%, rgba(14,27,51,.68) 48%, rgba(14,27,51,.58) 100%);
     }
-    .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:36px 0 28px}
-    .hero h1{color:#fff;font-size:clamp(1.8rem,3.4vw,2.7rem);margin-bottom:10px}
-    .hero .lede{color:#e8edf5;margin:0;font-size:1.05rem;max-width:36em;text-shadow:0 1px 8px rgba(14,27,51,.55)}
-    .hero .trust-row{color:#e8edf5;text-shadow:0 1px 8px rgba(14,27,51,.55)}
+    .hero-inner{
+      position:relative;z-index:3;
+      display:grid;grid-template-columns:1.15fr minmax(300px,420px);
+      gap:28px;align-items:start;
+      padding:16px 0 24px;
+    }
+    .hero-copy{padding-top:0;position:relative;z-index:3;max-width:38em}
+    .hero h1{
+      color:#fff;font-size:clamp(2rem,4.1vw,3.2rem);
+      line-height:1.12;margin:0 0 14px;
+      text-shadow:0 2px 18px rgba(14,27,51,.35);
+    }
+    .hero .lede{
+      color:#fff;margin:0 0 18px;font-size:clamp(1.02rem,1.6vw,1.2rem);
+      font-weight:600;max-width:32em;text-shadow:0 1px 10px rgba(14,27,51,.4);
+    }
+    .hero-call{
+      margin:0;font-size:clamp(1.2rem,2vw,1.5rem);font-weight:700;color:#fff;
+    }
+    .hero-call a{
+      color:#fff;text-decoration:underline;text-underline-offset:.22em;
+      text-decoration-thickness:2px;
+    }
+    .hero-call a:hover,.hero-call a:focus{color:var(--gold)}
+    .hero-van{
+      position:absolute;z-index:2;pointer-events:none;
+      left:50%;transform:translateX(-52%);
+      bottom:-22px;
+      width:min(400px,38vw);height:auto;
+      filter:drop-shadow(0 16px 24px rgba(0,0,0,.45));
+    }
     .hero .actions{margin-top:18px}
     .trust-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding:0;list-style:none;color:var(--on-navy-2);font-size:13px;font-weight:700}
     .trust-row li{display:flex;align-items:center;gap:6px}
@@ -367,9 +395,7 @@ footer a{color:var(--on-navy);text-decoration:none}
       nav.primary.is-open{display:flex}
       nav.primary ul{flex-direction:column;align-items:stretch}
       .nav-drop ul{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 8px 10px}
-      .hero .wrap{padding:16px 0 20px;gap:16px}
-      .hero h1{font-size:1.62rem}
-      .hero-book .row{grid-template-columns:1fr}
+      .hero h1{font-size:1.7rem}
       .intro{padding:28px 0}
       .handshake{min-height:220px}
       .map-sec{padding:28px 0}
@@ -518,6 +544,122 @@ footer a{color:var(--on-navy);text-decoration:none}
     border-radius:0;max-height:none;
   }
   .brand-marks li{font-size:1.2rem}
+}
+
+
+/* Condensed Haller-style homepage hero */
+.hero-card{
+  position:relative;z-index:4;
+  background:#fff;color:var(--navy);
+  border-radius:8px;
+  padding:26px 24px 24px;
+  box-shadow:0 20px 44px -16px rgba(0,0,0,.45);
+  margin-top:-28px;
+  margin-bottom:-140px;
+}
+.hero-card h2{
+  color:var(--navy);font-size:clamp(1.4rem,2.2vw,1.75rem);
+  line-height:1.2;margin:0 0 8px;
+}
+.hero-card-lede{
+  margin:0 0 20px;color:#5c6570;font-size:1rem;line-height:1.45;font-weight:600;
+}
+.btn-hero-sched{
+  width:100%;border-radius:6px!important;
+  background:#D6246E!important;color:#fff!important;border-color:#D6246E!important;
+  font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  min-height:54px;margin:0 0 10px;font-size:.95rem;
+}
+.btn-hero-sched:hover,.btn-hero-sched:focus{
+  filter:brightness(1.05);
+}
+.btn-hero-call{
+  width:100%;border-radius:6px!important;
+  background:#fff;color:var(--navy);
+  border:2px solid #d5d8de!important;
+  font-weight:700;min-height:52px;margin:0 0 18px;
+  box-shadow:none;
+}
+.btn-hero-call:hover,.btn-hero-call:focus{
+  border-color:var(--navy)!important;background:#f6f7f9;
+}
+.btn-hero-call .icon-phone{flex:none}
+.hero-checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hero-checks li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-weight:650;font-size:.98rem;color:var(--navy);line-height:1.35;
+}
+.hero-checks .icon-check{flex:none;margin-top:1px}
+
+/* White bar under the hero: Google rating + brand wordmarks */
+.brand-strip{
+  background:#fff;border-bottom:1px solid var(--line);
+  padding:28px 0 22px;position:relative;z-index:1;
+  /* leave room on the right for the hanging booking card */
+  padding-top:28px;
+}
+.brand-strip .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px 40px;flex-wrap:wrap;
+  padding-right:min(440px, 38%);
+}
+.brand-strip .g-badge{
+  margin:0;padding:0;background:transparent;box-shadow:none;border-radius:0;
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;
+}
+.brand-strip .g-badge:hover,.brand-strip .g-badge:focus{outline-offset:4px}
+.brand-strip .g-badge-top{display:flex;align-items:center;gap:8px}
+.brand-strip .g-badge-score{font-size:1.85rem}
+.brand-strip .g-badge-based{margin:0;font-size:15px;font-weight:600;color:#333}
+.brand-strip .g-badge-powered,
+.brand-strip .g-badge-review{display:none} /* Haller under-hero bar is the compact rating line */
+.brand-marks-wrap{display:flex;align-items:center;gap:18px 22px;flex-wrap:wrap}
+.brand-strip .brand-kicker{
+  margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+}
+.brand-marks{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.brand-marks li{
+  font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.35rem;
+  color:var(--navy);letter-spacing:-.02em;line-height:1;
+}
+.brand-marks .day-night{font-style:italic}
+
+/* Book a Call form, moved lower on the homepage */
+.book-lower{background:var(--bg);padding:56px 0}
+.book-lower .wrap{
+  display:grid;grid-template-columns:1fr minmax(280px,520px);
+  gap:32px;align-items:start;
+}
+.book-lower .hero-book-col{min-width:0}
+.book-lower .hero-book{margin:0}
+
+@media (max-width:1000px){
+  .hero-inner{grid-template-columns:1fr minmax(280px,380px);gap:20px}
+  .hero-van{width:min(400px,42vw)}
+  .brand-strip .wrap{padding-right:min(400px,36%)}
+  .book-lower .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .hero{min-height:0;overflow:visible}
+  .hero-inner{
+    grid-template-columns:1fr;padding:16px 0 96px;gap:16px;
+  }
+  .hero-copy{padding-top:4px;max-width:none}
+  .hero-card{
+    margin-top:4px;margin-bottom:0;padding:22px 18px 20px;
+  }
+  .hero-van{
+    width:min(260px,72vw);
+    left:50%;transform:translateX(-50%);
+    bottom:10px;
+  }
+  .brand-strip{padding:22px 0 20px}
+  .brand-strip .wrap{padding-right:0;justify-content:flex-start}
+  .book-lower{padding:36px 0}
+  .book-lower .wrap{grid-template-columns:1fr}
+  .hero-book .row{grid-template-columns:1fr}
+  .hero-book-fields{padding:14px 14px 16px}
 }
 
 /* Preview + inner-page additions (Concept E) */
