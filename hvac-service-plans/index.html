@@ -59,7 +59,7 @@
                   <li><a href="../#membership">Premier Memberships</a></li>
                   <li><a href="../hvac-service-plans/">HVAC service plans</a></li>
                   <li><a href="../premier-sign-up/">Enroll now</a></li>
-                  <li><a href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule a tune-up</a></li>
+                  <li><a class="js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule a tune-up</a></li>
                 </ul>
               </details>
             </li>
@@ -70,7 +70,7 @@
         </nav>
       <div class="header-ctas">
         <a class="header-phone" href="tel:2282052708">228.205.2708</a>
-        <a class="btn btn-fuchsia header-cta" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
+        <a class="btn btn-fuchsia header-cta js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
       </div>
     </div>
   </header>
@@ -83,7 +83,7 @@
           <p class="lede">Straightforward coverage for Coast homes and systems — yearly or seasonal care, with member savings that grow from Basic to Gold. Maintenance plans start at $21.99/mo (Bronze). Please confirm current rates when you enroll.</p>
           <div class="actions">
             <a class="btn btn-gold" href="tel:2282052708">Call 228.205.2708</a>
-            <a class="btn btn-fuchsia" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
+            <a class="btn btn-fuchsia js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
           </div>
           <p class="offer">Enroll now and <b>save 50%</b> on your enrollment fee</p>
         </div>
@@ -279,7 +279,7 @@
           <article class="extra-card">
             <h3>Seasonal tune-ups (one-time service)</h3>
             <p>A one-time, in-depth inspection that prepares your HVAC system before the next major temperature shift. Useful for new home purchases, rental properties between tenants, homes prepping for summer or winter, or anyone not enrolled in a membership yet. Includes a complete system inspection, electrical and refrigeration checks, coil inspection, condensate line clearing, and safety testing.</p>
-            <a class="more" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule a tune-up</a>
+            <a class="more js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule a tune-up</a>
           </article>
         </div>
       </div>
@@ -331,7 +331,7 @@
           <details>
             <summary>How do I enroll?</summary>
             <div class="faq-body">
-              <p>Call <a href="tel:2282052708">228.205.2708</a>, <a href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">schedule online</a>, or go to the <a href="../premier-sign-up/">Premier plan sign-up</a> page. After-hours support is available 24/7 for service needs.</p>
+              <p>Call <a href="tel:2282052708">228.205.2708</a>, <a class="js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">schedule online</a>, or go to the <a href="../premier-sign-up/">Premier plan sign-up</a> page. After-hours support is available 24/7 for service needs.</p>
             </div>
           </details>
         </div>
@@ -356,7 +356,7 @@
         <p>Call 228.205.2708 or schedule online. We’ll help you pick the plan that fits.</p>
           <div class="actions">
             <a class="btn btn-gold" href="tel:2282052708">Call 228.205.2708</a>
-            <a class="btn btn-fuchsia" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
+            <a class="btn btn-fuchsia js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
           </div>
       </div>
     </section>
@@ -393,9 +393,30 @@
   </footer>
   <div class="mob-cta">
     <a class="btn btn-gold" href="tel:2282052708">Call now</a>
-    <a class="btn btn-fuchsia" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
+    <a class="btn btn-fuchsia js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
   </div>
+  <div class="st-sched-modal" id="st-scheduler-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="st-scheduler-title">
+    <div class="st-sched-dialog">
+      <div class="st-sched-bar">
+        <div id="st-scheduler-title">Schedule an appointment</div>
+        <button class="st-sched-close" type="button" aria-label="Close scheduler">&times;</button>
+      </div>
+      <div class="st-sched-body">
+        <iframe title="Anderson Mechanical online scheduler" referrerpolicy="no-referrer-when-downgrade" allow="payment"></iframe>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(q,w,e,r,n,y,u){
+      q[n]=q[n]||function(){(q[n].q=q[n].q||[]).push(arguments)};
+      q[n].l=1*new Date();
+      y=w.createElement(e);u=w.getElementsByTagName(e)[0];
+      y.async=true;y.src=r;u.parentNode.insertBefore(y,u);
+      q[n]("init", "24999df3-8c3e-4eda-bee7-b97e432eb5a0");
+    })(window, document, "script", "https://static.servicetitan.com/webscheduler/shim.js", "STWidgetManager");
+  </script>
   <script src="../js/motion.js" defer></script>
   <script src="../js/map.js" defer></script>
+  <script src="../js/preview.js" defer></script>
 </body>
 </html>

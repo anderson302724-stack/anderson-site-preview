@@ -183,23 +183,31 @@ footer a{color:var(--on-navy);text-decoration:none}
     .header-phone:focus-visible{box-shadow:0 0 0 3px rgba(255,178,56,.45)}
 
     .hero{
-      background:
-        radial-gradient(700px 280px at 88% 0%,rgba(255,178,56,.14),transparent 60%),
-        linear-gradient(160deg,var(--navy-2),var(--navy) 70%);
+      position:relative;
       color:var(--on-navy);
+      isolation:isolate;
+      overflow:hidden;
     }
-    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:36px 0 32px}
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;z-index:-2;
+      background:url(../img/headers/header-van-coast.jpg) center 46%/cover no-repeat;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;inset:0;z-index:-1;
+      background:
+        linear-gradient(105deg, rgba(14,27,51,.86) 0%, rgba(14,27,51,.76) 44%, rgba(14,27,51,.58) 100%);
+    }
+    .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:36px 0 28px}
     .hero h1{color:#fff;font-size:clamp(1.8rem,3.4vw,2.7rem);margin-bottom:10px}
-    .hero .lede{color:var(--on-navy-2);margin:0;font-size:1.05rem;max-width:36em}
+    .hero .lede{color:#e8edf5;margin:0;font-size:1.05rem;max-width:36em;text-shadow:0 1px 8px rgba(14,27,51,.55)}
+    .hero .trust-row{color:#e8edf5;text-shadow:0 1px 8px rgba(14,27,51,.55)}
     .hero .actions{margin-top:18px}
     .trust-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding:0;list-style:none;color:var(--on-navy-2);font-size:13px;font-weight:700}
     .trust-row li{display:flex;align-items:center;gap:6px}
     .trust-row li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
-    .hero-photo img{
-      width:100%;height:280px;object-fit:cover;object-position:42% 56%;
-      border-radius:20px;border:1px solid rgba(255,178,56,.4);
-      box-shadow:0 24px 40px -18px rgba(0,0,0,.65);
-    }
+    .hero-photo img{display:none}
 
     .intro{background:var(--bg);padding:48px 0}
     .intro .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
@@ -359,9 +367,9 @@ footer a{color:var(--on-navy);text-decoration:none}
       nav.primary.is-open{display:flex}
       nav.primary ul{flex-direction:column;align-items:stretch}
       .nav-drop ul{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 8px 10px}
-      .hero .wrap{padding:16px 0 18px;gap:14px}
+      .hero .wrap{padding:16px 0 20px;gap:16px}
       .hero h1{font-size:1.62rem}
-      .hero-photo img{height:148px;object-position:40% 54%}
+      .hero-book .row{grid-template-columns:1fr}
       .intro{padding:28px 0}
       .handshake{min-height:220px}
       .map-sec{padding:28px 0}
@@ -369,6 +377,148 @@ footer a{color:var(--on-navy);text-decoration:none}
       .member-acc > summary{grid-template-columns:1fr;gap:10px}
       .acc-cta{justify-self:start}
     }
+
+
+/* Homepage hero: Book a Call form, Google badge, brand strip, scheduler modal */
+.visually-hidden{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.hero-book-col{min-width:0}
+.hero-book{
+  background:#fff;color:var(--navy);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.5);
+}
+.hero-book-head{
+  background:var(--navy);color:#fff;
+  padding:14px 18px 12px;
+}
+.hero-book-head h2{
+  color:#fff;margin:0 0 4px;font-size:1.28rem;line-height:1.2;
+}
+.hero-book-head p{
+  margin:0;color:rgba(255,255,255,.82);font-size:.9rem;font-weight:600;
+}
+.hero-book-fields{padding:14px 16px 16px;display:grid;gap:10px}
+.hero-book .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-book .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hero-book label{font-weight:700;font-size:13px;color:var(--navy)}
+.hero-book .req{color:var(--fuchsia);font-weight:800}
+.hero-book .opt{color:var(--muted);font-weight:600}
+.hero-book input,
+.hero-book select,
+.hero-book textarea{
+  width:100%;max-width:100%;box-sizing:border-box;
+  min-height:48px;border:1px solid var(--line);border-radius:6px;
+  padding:10px 12px;font-size:16px;font-family:inherit;color:var(--navy);
+  background:#fff;line-height:1.3;
+}
+.hero-book textarea{min-height:80px;resize:vertical}
+.hero-book input:focus,
+.hero-book select:focus,
+.hero-book textarea:focus{
+  outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);
+}
+.hero-book-submit{
+  width:100%;border-radius:6px!important;
+  background:#FFB238!important;color:var(--navy)!important;
+  border-color:#FFB238!important;font-weight:800;
+  min-height:52px;margin-top:2px;
+}
+.hero-book-disclaimer,
+.hero-book-status{
+  margin:0;font-size:12px;line-height:1.4;color:var(--muted);font-weight:600;
+}
+.hero-book-status{
+  background:#fff8eb;border:1px solid rgba(255,178,56,.55);
+  color:var(--navy);padding:10px 12px;border-radius:6px;
+}
+.hero-book-status:focus{outline:2px solid var(--gold)}
+
+/* Haller-style Google rating badge (numbers from Google Maps, Nov 27, 2026) */
+.g-badge{
+  display:block;margin-top:14px;padding:12px 14px 10px;
+  background:#fff;border-radius:10px;color:var(--navy);
+  text-decoration:none;box-shadow:0 10px 24px -16px rgba(0,0,0,.4);
+}
+.g-badge:hover,.g-badge:focus{outline:2px solid var(--gold);outline-offset:2px}
+.g-badge-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.g-badge-score{font-size:1.7rem;font-weight:800;line-height:1;letter-spacing:-.03em;color:#222}
+.g-badge-stars{display:inline-flex;gap:1px;color:#FB8E28}
+.g-badge-stars svg{display:block}
+.g-badge-based{margin-top:2px;font-size:13px;font-weight:600;color:#444}
+.g-badge-powered{margin-top:2px;font-size:11px;font-weight:600;color:#666}
+.g-badge-review{
+  margin-top:4px;font-size:13px;font-weight:700;color:#444;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.g-badge-review .g-logo{display:block;width:16px;height:16px}
+
+/* Brands we install and service — under the hero, like Haller's logos row */
+.brand-strip{
+  background:#fff;border-bottom:1px solid var(--line);
+  padding:18px 0;
+}
+.brand-strip .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px 32px;flex-wrap:wrap;
+}
+.brand-strip .brand-kicker{
+  margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+}
+.brand-marks{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.brand-marks li{
+  font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.35rem;
+  color:var(--navy);letter-spacing:-.02em;line-height:1;
+}
+.brand-marks .day-night{font-style:italic}
+
+/* ServiceTitan branded modal fallback */
+.st-sched-modal{
+  position:fixed;inset:0;z-index:100000;
+  display:none;place-items:center;
+  background:rgba(14,27,51,.72);
+  padding:24px;
+}
+.st-sched-modal.is-open{display:grid}
+.st-sched-dialog{
+  width:min(1100px,96vw);height:min(86vh,900px);
+  background:#fff;border-radius:10px;overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;position:relative;
+}
+.st-sched-bar{
+  height:54px;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;font-weight:800;flex:none;
+  border-bottom:3px solid #FFB238;
+}
+.st-sched-close{
+  background:transparent;border:0;color:#fff;
+  font-size:28px;cursor:pointer;line-height:1;
+  width:44px;height:44px;border-radius:6px;
+}
+.st-sched-close:hover,.st-sched-close:focus{background:rgba(255,178,56,.25);color:#FFB238;outline:none}
+.st-sched-body{flex:1;min-height:0;background:#fff}
+.st-sched-body iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-book .row{grid-template-columns:1fr 1fr}
+  .brand-strip .wrap{justify-content:flex-start}
+}
+@media (max-width:760px){
+  .hero-book .row{grid-template-columns:1fr}
+  .hero-book-fields{padding:14px 14px 16px}
+  .st-sched-modal{padding:0}
+  .st-sched-dialog{
+    width:100vw;height:100dvh;height:100%;
+    border-radius:0;max-height:none;
+  }
+  .brand-marks li{font-size:1.2rem}
+}
 
 /* Preview + inner-page additions (Concept E) */
 .skip{

@@ -1,0 +1,106 @@
+/* Preview helpers: unconnected hero form + ServiceTitan scheduler open. */
+(function () {
+  var SCHEDULER_URL =
+    "https://go.servicetitan.com/webscheduler?tenantid=4539477154&campaignid=6657";
+
+  var form = document.getElementById("hero-book-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+        if (typeof form.reportValidity === "function") form.reportValidity();
+        return;
+      }
+      var status = form.querySelector(".hero-book-status");
+      if (status) {
+        status.hidden = false;
+        if (typeof status.focus === "function") status.focus();
+      }
+    });
+  }
+
+  var modal = document.getElementById("st-scheduler-modal");
+  var frame = modal ? modal.querySelector("iframe") : null;
+
+  function officialVisible() {
+    var nodes = document.querySelectorAll("div");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el.style || el.style.zIndex !== "9999999") continue;
+      var cs = window.getComputedStyle(el);
+      if (cs.visibility !== "hidden" && cs.display !== "none" && cs.opacity !== "0") {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function openModal() {
+    if (!modal) {
+      window.open(SCHEDULER_URL, "_blank", "noopener");
+      return;
+    }
+    if (frame && !frame.getAttribute("src")) {
+      frame.setAttribute("src", SCHEDULER_URL);
+    }
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    var close = modal.querySelector(".st-sched-close");
+    if (close) close.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function openScheduler(e) {
+    if (e) e.preventDefault();
+    var tried = false;
+    if (typeof window.STWidgetManager === "function") {
+      try {
+        window.STWidgetManager("ws-open");
+        tried = true;
+      } catch (err) {
+        tried = false;
+      }
+    }
+    if (!tried) {
+      openModal();
+      return;
+    }
+    var start = Date.now();
+    var timer = setInterval(function () {
+      if (officialVisible()) {
+        clearInterval(timer);
+        return;
+      }
+      if (Date.now() - start > 900) {
+        clearInterval(timer);
+        openModal();
+      }
+    }, 100);
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest(
+      ".js-open-scheduler, .web-scheduler-trigger, a[href*='go.servicetitan.com/webscheduler']"
+    );
+    if (!a) return;
+    openScheduler(e);
+  });
+
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+    var closeBtn = modal.querySelector(".st-sched-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal && modal.classList.contains("is-open")) closeModal();
+  });
+})();

@@ -59,7 +59,7 @@
                   <li><a href="../#membership">Premier Memberships</a></li>
                   <li><a href="../hvac-service-plans/">HVAC service plans</a></li>
                   <li><a href="../premier-sign-up/">Enroll now</a></li>
-                  <li><a href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule a tune-up</a></li>
+                  <li><a class="js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule a tune-up</a></li>
                 </ul>
               </details>
             </li>
@@ -70,7 +70,7 @@
         </nav>
       <div class="header-ctas">
         <a class="header-phone" href="tel:2282052708">228.205.2708</a>
-        <a class="btn btn-fuchsia header-cta" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
+        <a class="btn btn-fuchsia header-cta js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
       </div>
     </div>
   </header>
@@ -82,7 +82,7 @@
         <p class="lede">Anderson Mechanical provides HVAC repair, installation, and maintenance for homes and businesses in D’Iberville. Call 228.205.2708.</p>
           <div class="actions">
             <a class="btn btn-gold" href="tel:2282052708">Call 228.205.2708</a>
-            <a class="btn btn-fuchsia" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
+            <a class="btn btn-fuchsia js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
           </div>
       </div>
     </section>    <section class="prose">
@@ -100,7 +100,7 @@
         <p>Call or book online. We’ll take it from there.</p>
           <div class="actions">
             <a class="btn btn-gold" href="tel:2282052708">Call 228.205.2708</a>
-            <a class="btn btn-fuchsia" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
+            <a class="btn btn-fuchsia js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule appointment</a>
           </div>
       </div>
     </section>
@@ -136,9 +136,30 @@
   </footer>
   <div class="mob-cta">
     <a class="btn btn-gold" href="tel:2282052708">Call now</a>
-    <a class="btn btn-fuchsia" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
+    <a class="btn btn-fuchsia js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">Schedule</a>
   </div>
+  <div class="st-sched-modal" id="st-scheduler-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="st-scheduler-title">
+    <div class="st-sched-dialog">
+      <div class="st-sched-bar">
+        <div id="st-scheduler-title">Schedule an appointment</div>
+        <button class="st-sched-close" type="button" aria-label="Close scheduler">&times;</button>
+      </div>
+      <div class="st-sched-body">
+        <iframe title="Anderson Mechanical online scheduler" referrerpolicy="no-referrer-when-downgrade" allow="payment"></iframe>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(q,w,e,r,n,y,u){
+      q[n]=q[n]||function(){(q[n].q=q[n].q||[]).push(arguments)};
+      q[n].l=1*new Date();
+      y=w.createElement(e);u=w.getElementsByTagName(e)[0];
+      y.async=true;y.src=r;u.parentNode.insertBefore(y,u);
+      q[n]("init", "24999df3-8c3e-4eda-bee7-b97e432eb5a0");
+    })(window, document, "script", "https://static.servicetitan.com/webscheduler/shim.js", "STWidgetManager");
+  </script>
   <script src="../js/motion.js" defer></script>
   <script src="../js/map.js" defer></script>
+  <script src="../js/preview.js" defer></script>
 </body>
 </html>
