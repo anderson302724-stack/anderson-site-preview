@@ -1,5 +1,5 @@
-# Anderson Mechanical site preview
+Static Concept E design preview of Anderson Mechanical.
 
-Static design preview only. Every page is `noindex,nofollow` and `robots.txt` disallows all crawlers.
-This is not the live website. Do not add a custom domain or CNAME.
-Analytics tags are commented out so preview traffic does not pollute GA4/GTM/Ads.
+Every page is `noindex,nofollow` and `robots.txt` disallows all crawlers.
+Analytics, ads, and verification tags are commented out.
+This is not the live website. Do not add a CNAME or change DNS.
