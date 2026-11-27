@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HVACBusiness","@id":"https://www.andersonacservice.com/#business","name":"Anderson Mechanical Inc.","alternateName":"The HVAC Authority","url":"https://www.andersonacservice.com/","telephone":"+1-228-205-2708","email":"info@andersonacservice.com","address":{"@type":"PostalAddress","streetAddress":"2802 Andrew Ave","addressLocality":"Pascagoula","addressRegion":"MS","postalCode":"39567","addressCountry":"US"},"areaServed":["Jackson County, MS","Harrison County, MS","Hancock County, MS","George County, MS","Mobile County, AL","Baldwin County, AL"],"description":"Family-owned HVAC for the Mississippi Gulf Coast and south Alabama. License #: AL 11080 / MS R19831."},{"@type":"WebPage","@id":"https://www.andersonacservice.com/#webpage","url":"https://www.andersonacservice.com/","name":"Air Conditioning Service, Installation & Maintenance | Anderson Mechanical","isPartOf":{"@type":"WebSite","name":"Anderson Mechanical Inc.","url":"https://www.andersonacservice.com/"},"about":{"@id":"https://www.andersonacservice.com/#business"}}]}</script>
+  <link rel="preload" as="image" href="img/headers/header-coastal-city-800.avif" type="image/avif" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/headers/header-coastal-city-1600.avif" type="image/avif" media="(min-width: 761px)" fetchpriority="high">
   <!--
     TODO(go-live): enable tracking tags only on the production www host. Do not fire these on the GitHub preview.
     Google Search Console: meta name="google-site-verification" content="AYKc4bBwEdvqrS-FbO-Cm8TJBohItXbZzzahDx1-q6Y"
@@ -77,6 +79,11 @@
   </header>
   <main id="main">
     <section class="hero">
+      <picture class="hero-bg-pic">
+        <source type="image/avif" srcset="img/headers/header-coastal-city-800.avif 800w, img/headers/header-coastal-city-1200.avif 1200w, img/headers/header-coastal-city-1600.avif 1600w" sizes="100vw">
+        <source type="image/webp" srcset="img/headers/header-coastal-city-800.webp 800w, img/headers/header-coastal-city-1200.webp 1200w, img/headers/header-coastal-city-1600.webp 1600w" sizes="100vw">
+        <img class="hero-bg" src="img/headers/header-coastal-city-800.jpg" srcset="img/headers/header-coastal-city-800.jpg 800w, img/headers/header-coastal-city-1200.jpg 1200w, img/headers/header-coastal-city-1600.jpg 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+      </picture>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <h1>Heating &amp; Air Conditioning Services on the Mississippi Gulf Coast</h1>
@@ -95,7 +102,14 @@
           </ul>
         </div>
       </div>
+<<<<<<< HEAD
       <img class="hero-van" src="img/headers/van-cutout.png" alt="Anderson Mechanical service van" width="1100" height="613">
+=======
+      <picture class="hero-van">
+        <source type="image/webp" srcset="img/headers/van-cutout-sm.webp" media="(max-width: 760px)">
+        <img src="img/headers/van-cutout.png" alt="Anderson Mechanical service van" width="980" height="575" loading="lazy" decoding="async">
+      </picture>
+>>>>>>> 347dc2d (Replace the hero van with a clean Transit cutout, fix its placement, and start the SEO IMPROVE work.)
     </section>
     <section class="brand-strip" aria-label="Reviews and brands we install and service">
       <div class="wrap">
@@ -350,19 +364,19 @@
         </div>
         <div class="cards">
           <article class="card">
-            <img src="img/condenser-yard.jpg" alt="Outdoor air conditioning condenser in a yard">
+            <img src="img/condenser-yard.jpg" alt="Outdoor air conditioning condenser in a yard" loading="lazy" decoding="async" width="800" height="500">
             <h3><a href="hvac-repair/">Emergency and everyday repair</a></h3>
             <p>Strange noises, weak cooling, or a furnace that will not heat. After-hours support is available 24/7.</p>
             <a class="more" href="hvac-repair/">HVAC repair</a>
           </article>
           <article class="card">
-            <img src="img/install.jpg" alt="New air conditioning condenser installed on a raised wooden stand">
+            <img src="img/install.jpg" alt="New air conditioning condenser installed on a raised wooden stand" loading="lazy" decoding="async" width="800" height="500">
             <h3><a href="hvac-installation/">New system install and replacement</a></h3>
             <p>We size, design, and install systems for lasting comfort and efficiency in Coast homes and businesses.</p>
             <a class="more" href="hvac-installation/">Installation</a>
           </article>
           <article class="card">
-            <img src="img/attic-duct.jpg" alt="Air handler and ductwork installed in an attic">
+            <img src="img/attic-duct.jpg" alt="Air handler and ductwork installed in an attic" loading="lazy" decoding="async" width="800" height="500">
             <h3><a href="air-quality/">Air quality and duct cleaning</a></h3>
             <p>Indoor air quality solutions, duct cleaning, and dryer vent maintenance for a more comfortable home.</p>
             <a class="more" href="air-quality/">Air quality</a>
@@ -463,7 +477,7 @@
     <section class="proof" id="proof">
       <div class="wrap">
         <div class="proof-photo px-clip">
-          <img src="img/van.jpg" alt="Close-up of an Anderson Mechanical service van" data-parallax="0.08">
+          <img src="img/van.jpg" alt="Close-up of an Anderson Mechanical service van" data-parallax="0.08" loading="lazy" decoding="async" width="800" height="500">
         </div>
         <div>
           <div class="kicker">Family-owned in Pascagoula</div>
@@ -481,7 +495,7 @@
         <div class="member-split">
           <div class="member-visual">
             <figure class="member-photo">
-              <img src="img/headers/header-living-thermostat.jpg" alt="A living room thermostat set for comfortable cooling in a Coast home" width="1600" height="900">
+              <img src="img/headers/header-living-thermostat.jpg" alt="A living room thermostat set for comfortable cooling in a Coast home" width="1600" height="900" loading="lazy" decoding="async">
             </figure>
             <div class="member-price">
               <p class="club">Premier Membership</p>
@@ -564,12 +578,16 @@
         <a href="service-areas/baldwin-county-al/">Baldwin County, AL</a></p>
       </div>
       <p class="legal">License #: AL 11080 / MS R19831 · Design preview, not the live site<br>
+<<<<<<< HEAD
         <a href="about/">About</a> ·
         <a href="contact/">Contact</a> ·
         <a href="specials/">Specials</a> ·
         <a href="reviews/">Reviews</a> ·
         <a href="privacy-policy/">Privacy</a> ·
         <a href="terms-and-conditions/">Terms</a></p>
+=======
+        <a href="about/">About</a> · <a href="contact/">Contact</a> · <a href="specials/">Specials</a> · <a href="reviews/">Reviews</a> · <a href="privacy-policy/">Privacy</a> · <a href="terms-and-conditions/">Terms</a></p>
+>>>>>>> 347dc2d (Replace the hero van with a clean Transit cutout, fix its placement, and start the SEO IMPROVE work.)
     </div>
   </footer>
   <div class="mob-cta">
@@ -587,15 +605,6 @@
       </div>
     </div>
   </div>
-  <script>
-    (function(q,w,e,r,n,y,u){
-      q[n]=q[n]||function(){(q[n].q=q[n].q||[]).push(arguments)};
-      q[n].l=1*new Date();
-      y=w.createElement(e);u=w.getElementsByTagName(e)[0];
-      y.async=true;y.src=r;u.parentNode.insertBefore(y,u);
-      q[n]("init", "24999df3-8c3e-4eda-bee7-b97e432eb5a0");
-    })(window, document, "script", "https://static.servicetitan.com/webscheduler/shim.js", "STWidgetManager");
-  </script>
   <script src="js/motion.js" defer></script>
   <script src="js/map.js" defer></script>
   <script src="js/preview.js" defer></script>

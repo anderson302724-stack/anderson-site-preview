@@ -190,11 +190,13 @@ footer a{color:var(--on-navy);text-decoration:none}
       overflow:visible;
       z-index:4;
     }
-    .hero::before{
-      content:"";
+    .hero-bg-pic, .hero-bg, picture.hero-bg-pic img{
       position:absolute;inset:0;z-index:0;
-      background:url(../img/headers/header-coastal-city.jpg) center 42%/cover no-repeat;
+      width:100%;height:100%;
+      object-fit:cover;object-position:center 42%;
+      pointer-events:none;
     }
+    picture.hero-bg-pic{display:block}
     .hero::after{
       content:"";
       position:absolute;inset:0;z-index:1;
@@ -227,13 +229,14 @@ footer a{color:var(--on-navy);text-decoration:none}
       text-decoration-thickness:2px;
     }
     .hero-call a:hover,.hero-call a:focus{color:var(--gold)}
-    .hero-van{
+    .hero-van, picture.hero-van{
       position:absolute;z-index:2;pointer-events:none;
-      left:auto;right:34%;transform:none;
+      left:38%;right:auto;transform:none;
       bottom:-30px;
-      width:min(330px,28vw);height:auto;
+      width:min(260px,22vw);height:auto;
       filter:drop-shadow(0 16px 24px rgba(0,0,0,.45));
     }
+    picture.hero-van img{width:100%;height:auto;display:block}
     .hero .actions{margin-top:18px}
     .trust-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding:0;list-style:none;color:var(--on-navy-2);font-size:13px;font-weight:700}
     .trust-row li{display:flex;align-items:center;gap:6px}
@@ -644,23 +647,26 @@ footer a{color:var(--on-navy);text-decoration:none}
 
 @media (max-width:1000px){
   .hero-inner{grid-template-columns:1fr minmax(280px,380px);gap:20px}
-  .hero-van{width:min(300px,32vw);right:30%}
+  .hero-van, picture.hero-van{width:min(220px,22vw);left:32%;right:auto}
   .brand-strip .wrap{padding-right:min(400px,36%)}
   .book-lower .wrap{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
   .hero{min-height:0;overflow:visible}
   .hero-inner{
-    grid-template-columns:1fr;padding:16px 0 96px;gap:16px;
+    grid-template-columns:1fr;padding:16px 0 16px;gap:16px;
   }
   .hero-copy{padding-top:4px;max-width:none}
   .hero-card{
     margin-top:4px;margin-bottom:0;padding:22px 18px 20px;
   }
-  .hero-van{
-    width:min(260px,72vw);
-    left:50%;transform:translateX(-50%);
-    bottom:10px;
+  .hero-van, picture.hero-van{
+    position:relative;
+    width:min(240px,68vw);
+    left:auto;right:auto;transform:none;
+    bottom:auto;
+    display:block;
+    margin:8px auto 96px; /* clear the sticky mobile CTA so the van is fully visible */
   }
   .brand-strip{padding:22px 0 20px}
   .brand-strip .wrap{padding-right:0;justify-content:flex-start}
@@ -669,6 +675,30 @@ footer a{color:var(--on-navy);text-decoration:none}
   .hero-book .row{grid-template-columns:1fr}
   .hero-book-fields{padding:14px 14px 16px}
 }
+
+
+/* Long-form service and city pages */
+.prose.prose-long, .article-body{max-width:none}
+.article-body .wrap-narrow{max-width:720px}
+.article-body h2{margin:1.6em 0 .5em;font-size:1.35rem}
+.article-body h3{margin:1.2em 0 .4em;font-size:1.08rem}
+.article-body ul.service-list, .article-body ul.city-facts{
+  margin:0 0 1.2em;padding:0;list-style:none;
+}
+.article-body ul.service-list li, .article-body ul.city-facts li{
+  position:relative;padding:6px 0 6px 22px;border-bottom:1px solid var(--line);
+}
+.article-body ul.service-list li::before, .article-body ul.city-facts li::before{
+  content:"";position:absolute;left:0;top:.75em;width:8px;height:8px;border-radius:50%;background:var(--gold);
+}
+.article-body .nearby-links a{font-weight:700}
+.faq-sec{background:#fff;padding:48px 0;border-top:1px solid var(--line)}
+.faq-sec h2{margin:0 0 16px}
+.faq-item{border-top:1px solid var(--line);padding:16px 0}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-item h3{margin:0 0 6px;font-size:1.05rem}
+.faq-item p{margin:0;color:var(--muted)}
+.review-note{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 1.2em}
 
 /* Preview + inner-page additions (Concept E) */
 .skip{

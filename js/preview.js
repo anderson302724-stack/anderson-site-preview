@@ -57,8 +57,43 @@
     document.body.style.overflow = "";
   }
 
-  function openScheduler(e) {
-    if (e) e.preventDefault();
+  var SHIM_SRC = "https://static.servicetitan.com/webscheduler/shim.js";
+  var ST_WIDGET_ID = "24999df3-8c3e-4eda-bee7-b97e432eb5a0";
+  var shimCallbacks = null;
+
+  function loadShim(cb) {
+    if (window.__stShimReady && typeof window.STWidgetManager === "function") {
+      cb(true);
+      return;
+    }
+    if (shimCallbacks) {
+      shimCallbacks.push(cb);
+      return;
+    }
+    shimCallbacks = [cb];
+    window.STWidgetManager = window.STWidgetManager || function () {
+      (window.STWidgetManager.q = window.STWidgetManager.q || []).push(arguments);
+    };
+    window.STWidgetManager.l = 1 * new Date();
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = SHIM_SRC;
+    s.onload = function () {
+      try { window.STWidgetManager("init", ST_WIDGET_ID); } catch (err) {}
+      window.__stShimReady = true;
+      var q = shimCallbacks || [];
+      shimCallbacks = null;
+      q.forEach(function (fn) { fn(true); });
+    };
+    s.onerror = function () {
+      var q = shimCallbacks || [];
+      shimCallbacks = null;
+      q.forEach(function (fn) { fn(false); });
+    };
+    document.head.appendChild(s);
+  }
+
+  function tryOfficialOpen(done) {
     var tried = false;
     if (typeof window.STWidgetManager === "function") {
       try {
@@ -69,20 +104,34 @@
       }
     }
     if (!tried) {
-      openModal();
+      done(false);
       return;
     }
     var start = Date.now();
     var timer = setInterval(function () {
       if (officialVisible()) {
         clearInterval(timer);
+        done(true);
         return;
       }
       if (Date.now() - start > 900) {
         clearInterval(timer);
-        openModal();
+        done(false);
       }
     }, 100);
+  }
+
+  function openScheduler(e) {
+    if (e) e.preventDefault();
+    loadShim(function (ok) {
+      if (!ok) {
+        openModal();
+        return;
+      }
+      tryOfficialOpen(function (shown) {
+        if (!shown) openModal();
+      });
+    });
   }
 
   document.addEventListener("click", function (e) {
