@@ -408,3 +408,148 @@ footer a{color:var(--on-navy);text-decoration:none}
 .list-links a:hover{border-color:var(--gold);background:#fff8eb}
 .two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
 @media (max-width:760px){.two-col{grid-template-columns:1fr}}
+
+/* Full maintenance / membership page + roomier plan cards (Concept E). */
+.wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
+.wrap-read{max-width:44em}
+
+.plans-hero{
+  background:linear-gradient(160deg,var(--navy-2),var(--navy) 70%);
+  color:var(--on-navy);padding:40px 0 36px;
+}
+.plans-hero .wrap-plans{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;
+}
+.plans-hero h1{color:#fff;font-size:clamp(1.7rem,3.2vw,2.7rem);margin-bottom:10px}
+.plans-hero .lede{color:var(--on-navy-2);margin:0;font-size:1.08rem;max-width:36em}
+.plans-hero .actions{margin-top:18px}
+.plans-hero .offer{margin:16px 0 0}
+.plans-hero-photo{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-height:240px}
+.plans-hero-photo img{width:100%;height:320px;object-fit:cover}
+
+.plans-intro,.plans-covered,.plans-picker,.plans-compare,.plans-extra,.plans-faq{
+  padding:48px 0;
+}
+.plans-intro{background:#fff}
+.plans-covered{background:var(--bg);padding-top:40px;padding-bottom:40px}
+.plans-picker{background:#fff}
+.plans-compare{background:var(--bg)}
+.plans-extra{background:#fff}
+.plans-faq{background:var(--bg)}
+
+.plans-intro .kicker,.plans-covered .kicker,.plans-picker .kicker,
+.plans-compare .kicker,.plans-extra .kicker,.plans-faq .kicker{margin-bottom:8px}
+.plans-sec-head{margin:0 0 24px}
+.plans-sec-head h2{margin-bottom:8px}
+.plans-sec-head p{color:var(--muted);margin:0;max-width:46em}
+
+.benefit-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0;padding:0;list-style:none;
+}
+.benefit-row li{
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:16px;padding:18px 18px 16px;
+}
+.benefit-row h3{font-size:1.08rem;margin:0 0 6px}
+.benefit-row p{margin:0;font-size:.95rem;color:var(--muted)}
+
+/* Roomier plan cards — overrides the tighter Concept E mock grid. */
+.plans{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px;align-items:stretch;
+}
+.plan{
+  background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);
+  border-radius:18px;padding:22px 22px 20px;
+  display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 8px 24px -18px rgba(14,27,51,.4);
+}
+.plan.popular{
+  border-top-color:var(--gold);
+  border-color:#f0d7a0;
+  background:#fffdf6;
+  box-shadow:0 16px 32px -16px rgba(14,27,51,.35);
+  position:relative;
+}
+.plan.top{border-top-color:var(--fuchsia)}
+.plan .badge{
+  align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--gold);color:var(--navy);padding:4px 9px;border-radius:6px;margin-bottom:10px;
+}
+.plan.top .badge{background:var(--fuchsia);color:#fff}
+.plan .tier{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.plan h3{margin:0 0 8px;font-size:1.35rem}
+.plan .tag{font-size:14px;font-weight:600;color:var(--navy);margin:0 0 12px;line-height:1.45}
+.plan .plan-price{
+  margin:0 0 14px;padding:10px 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.plan .plan-price .amount{
+  display:block;font-family:Fraunces,Georgia,serif;font-size:1.35rem;font-weight:600;color:var(--navy);letter-spacing:-.02em;
+}
+.plan .plan-price .cadence{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:2px}
+.plan ul{margin:0;padding:0;list-style:none;flex:1}
+.plan li{position:relative;padding:0 0 8px 18px;font-size:15px;line-height:1.45;color:var(--ink)}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.plan.top li::before{background:var(--fuchsia)}
+.plan .ideal{margin-top:12px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.4}
+.plan .plan-cta{margin-top:16px}
+.plan .plan-cta .btn{width:100%;text-align:center;border-radius:6px}
+
+.compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 6px}
+.compare-hint{display:none;font-size:13px;color:var(--muted);margin:0 0 10px}
+.compare-table{
+  width:100%;border-collapse:separate;border-spacing:0;background:#fff;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:720px;
+  font-size:14px;
+}
+.compare-table caption{text-align:left;font-weight:800;color:var(--navy);margin:0 0 10px;font-size:1rem}
+.compare-table th,.compare-table td{
+  padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;
+}
+.compare-table th[scope="row"]{text-align:left;font-weight:600;color:var(--ink);width:28%;min-width:180px}
+.compare-table thead th{
+  background:var(--navy);color:#fff;font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:800;
+}
+.compare-table thead th.is-popular{background:#c98912;color:var(--navy)}
+.compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table tbody tr:nth-child(even){background:#f7f8fa}
+.compare-table td.is-popular{background:#fff8eb}
+.compare-table .yes{font-weight:800;color:var(--navy)}
+.compare-table .no{color:#8a93a0}
+.compare-table .val{font-weight:700;color:var(--navy)}
+
+.faq-list{display:grid;gap:10px;max-width:860px}
+.faq-list details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;
+}
+.faq-list summary{
+  cursor:pointer;font-weight:700;color:var(--navy);padding:14px 18px;list-style:none;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";float:right;font-weight:800;color:var(--gold-deep)}
+.faq-list details[open] summary::after{content:"–"}
+.faq-list .faq-body{padding:0 18px 16px;color:var(--ink)}
+.faq-list .faq-body p{margin:0 0 .7em}
+.faq-list .faq-body p:last-child{margin:0}
+
+.plans-extra .extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.extra-card{
+  background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--navy);
+  border-radius:16px;padding:20px 22px;
+}
+.plans-footnotes{font-size:13px;color:var(--muted);max-width:54em;margin:18px 0 0}
+
+@media (max-width:1100px){
+  .plans{grid-template-columns:1fr 1fr}
+  .benefit-row{grid-template-columns:1fr 1fr}
+  .plans-hero .wrap-plans{grid-template-columns:1fr}
+  .plans-hero-photo img{height:220px}
+}
+@media (max-width:700px){
+  .plans,.benefit-row,.plans-extra .extra-grid{grid-template-columns:1fr}
+  .plans-intro,.plans-covered,.plans-picker,.plans-compare,.plans-extra,.plans-faq{padding:36px 0}
+  .compare-hint{display:block}
+  .compare-table th,.compare-table td{padding:9px 10px;font-size:13px}
+}
+
+.membership .wrap{width:min(1280px,calc(100% - 36px))}
