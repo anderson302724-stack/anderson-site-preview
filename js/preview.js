@@ -3,20 +3,25 @@
   var SCHEDULER_URL =
     "https://go.servicetitan.com/webscheduler?tenantid=4539477154&campaignid=6657";
 
-  var form = document.getElementById("hero-book-form");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (typeof form.checkValidity === "function" && !form.checkValidity()) {
-        if (typeof form.reportValidity === "function") form.reportValidity();
-        return;
-      }
-      var status = form.querySelector(".hero-book-status");
-      if (status) {
-        status.hidden = false;
-        if (typeof status.focus === "function") status.focus();
-      }
-    });
+  var forms = document.querySelectorAll("form.js-preview-form, #hero-book-form");
+  for (var i = 0; i < forms.length; i++) {
+    (function (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var hp = form.querySelector('[name="company_website"]');
+        if (hp && hp.value) return; // honeypot tripped; still send nothing
+        if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+          if (typeof form.reportValidity === "function") form.reportValidity();
+          return;
+        }
+        var status = form.querySelector(".hero-book-status");
+        if (status) {
+          status.hidden = false;
+          if (typeof status.focus === "function") status.focus();
+        }
+      });
+    })(forms[i]);
   }
 
   var modal = document.getElementById("st-scheduler-modal");

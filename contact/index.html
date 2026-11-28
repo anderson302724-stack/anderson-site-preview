@@ -100,7 +100,7 @@
         <p>Office hours published on the current site: Monday–Friday, 8:00 a.m. to 5:00 p.m. Service hours listed on the current contact page: 7:00 a.m. to 9:00 p.m. After-hours support: available 24/7. The current contact page also notes that you can visit the office in person by appointment.</p>
 <h2>Book service or send a message</h2>
         <p>Use the online scheduler or call <a href="tel:+12282052708">228.205.2708</a> or <a class="js-open-scheduler web-scheduler-trigger" href="https://go.servicetitan.com/webscheduler?tenantid=4539477154&amp;campaignid=6657">schedule online</a>. Same-day service is available depending on technician availability.</p>
-        <div class="preview-form"><p><strong>Preview note:</strong> The live contact form is Jotform <code>222095696721159</code>. It is not embedded on this preview so test visits don’t create real tickets. On go-live we can embed it again or replace it with a static form that emails the shop. The live page asks for your name, location, service required, and the best time to reach you, and says the shop will send confirmation and follow up.</p></div>
+        <p>Use the form below to send your name, city, and the service you need. On this preview the form is fully designed — including a hidden honeypot field for spam protection — but it does not send a message. To reach the shop now, call or schedule online. The recommended go-live plan is a custom form that emails the shared office inbox (with a subject that names the service and city) and appends a backup row to a Google Sheet.</p>
 <h2>Service area</h2>
         <p>We serve communities within a 50-mile radius of the Pascagoula shop, plus listed cities in Mobile and Baldwin Counties, Alabama. The directory is on <a href="../service-areas/">service areas</a>. If your address is nearby and you are not sure it is covered, call and we will tell you straight.</p>
         <p>The current contact page also mentions appliance repair and dryer vent cleaning among the ways people reach the shop. Confirm those offerings when you call; this preview’s service pages focus on the published HVAC work.</p>
@@ -120,6 +120,68 @@
         <div class="faq-item">
           <h3>Can I visit the shop?</h3>
           <p>Yes, by appointment, as the current contact page states.</p>
+        </div>
+      </div>
+    </section>
+    <section class="book-lower" id="contact-form">
+      <div class="wrap">
+        <div>
+          <div class="kicker">Send a message</div>
+          <h2>A form that can reach the office — without going live yet.</h2>
+          <p>On go-live this can email the shared office inbox with a subject line that names the service and city, and append a backup row to a Google Sheet, with a honeypot and spam protection. Right now nothing is sent.</p>
+        </div>
+        <div class="hero-book-col">
+          <form class="hero-book js-preview-form" id="contact-request-form" action="#" method="post" novalidate data-preview-only="true">
+            <div class="hero-book-head">
+              <h2>Request a call or service</h2>
+              <p>Tell us your city and what you need. On the live site this will email the office with a clear subject and keep a backup copy. This preview does not send anything.</p>
+            </div>
+            <div class="hero-book-fields">
+              <div class="hp" aria-hidden="true">
+                <label for="contact-request-website">Company website</label>
+                <input id="contact-request-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="contact-request-name">Name <span class="req">*</span></label>
+                  <input id="contact-request-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="contact-request-phone">Phone <span class="req">*</span></label>
+                  <input id="contact-request-phone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="contact-request-email">Email <span class="req">*</span></label>
+                  <input id="contact-request-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="contact-request-city">City or ZIP <span class="req">*</span></label>
+                  <input id="contact-request-city" name="city" type="text" autocomplete="address-level2" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="contact-request-service">Service needed <span class="req">*</span></label>
+                <select id="contact-request-service" name="service" required>
+                  <option value="">Select a service</option>
+                  <option value="repair">Repair</option>
+                  <option value="maintenance">Maintenance or tune-up</option>
+                  <option value="new-system">New system or replacement</option>
+                  <option value="air-quality">Indoor air quality or ducts</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contact-request-message">Message <span class="opt">(optional)</span></label>
+                <textarea id="contact-request-message" name="message" rows="3"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold hero-book-submit">Request service</button>
+              <p class="hero-book-disclaimer">This is a design preview — the form is not connected and will not send a message. To reach the shop now, call 228.205.2708 or schedule online.</p>
+              <p class="hero-book-status" hidden role="status" tabindex="-1">Nothing was sent. This preview form is for design only. Please call 228.205.2708 or schedule online if you need service.</p>
+            </div>
+          </form>
         </div>
       </div>
     </section>

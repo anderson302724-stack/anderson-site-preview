@@ -932,6 +932,22 @@ footer a:not(.btn):focus-visible,
 /* Promo price on the white card must not use bright gold (~1.8:1). Strip (navy) keeps gold. */
 .heater-promo--card .heater-promo-price{color:var(--gold-text)}
 
+/* Honeypot field: visually hidden, still in the form for spam traps */
+.hp{
+  position:absolute!important;
+  left:-10000px;
+  width:1px;height:1px;
+  overflow:hidden;
+}
+
+.legal-note{
+  background:#F5F6F8;
+  border-left:4px solid var(--navy, #1b3359);
+  padding:1rem 1.1rem;
+  margin:0 0 1.5rem;
+}
+.legal-note p{margin:0;}
+
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
 .wrap-read{max-width:44em}
