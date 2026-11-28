@@ -153,3 +153,14 @@
     if (e.key === "Escape" && modal && modal.classList.contains("is-open")) closeModal();
   });
 })();
+
+(function () {
+  /* Hide seasonal offers after their America/Chicago expiry (e.g. Dec 31, 2026). */
+  document.querySelectorAll("[data-offer-expires]").forEach(function (el) {
+    var end = new Date(el.getAttribute("data-offer-expires"));
+    if (!isNaN(end.getTime()) && new Date() > end) {
+      el.hidden = true;
+      el.setAttribute("hidden", "hidden");
+    }
+  });
+})();

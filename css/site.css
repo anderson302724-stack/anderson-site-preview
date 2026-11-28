@@ -700,6 +700,31 @@ footer a{color:var(--on-navy);text-decoration:none}
 .faq-item p{margin:0;color:var(--muted)}
 .review-note{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 1.2em}
 
+
+/* December 2026 heater tune-up promo */
+.heater-promo{background:var(--navy);color:#fff;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.heater-promo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-top:14px;padding-bottom:14px}
+.heater-promo-title{margin:0;font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:1.15rem;color:#fff;line-height:1.25}
+.heater-promo-price{color:var(--gold);font-weight:800}
+.heater-promo-dates{margin:2px 0 0;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.heater-promo-note{margin:4px 0 0;color:var(--on-navy-2);font-size:.95rem}
+.heater-promo-actions{display:flex;flex-wrap:wrap;gap:10px}
+.heater-promo-actions .btn{min-height:44px}
+@media (min-width:761px){
+  .brand-strip + .heater-promo .wrap{padding-right:min(440px,40%)}
+}
+.heater-promo--card{background:#fff;color:var(--navy);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;margin:8px auto 24px;max-width:920px;box-shadow:var(--shadow)}
+.heater-promo--card .wrap{padding:22px 24px}
+.heater-promo--card .heater-promo-title{color:var(--navy);font-size:1.45rem}
+.heater-promo--card .heater-promo-dates{color:var(--fuchsia)}
+.heater-promo--card .heater-promo-note{color:var(--muted,#445)}
+.heater-promo[hidden]{display:none !important}
+@media (max-width:700px){
+  .heater-promo .wrap{padding-top:16px;padding-bottom:16px}
+  .heater-promo-actions{width:100%}
+  .heater-promo-actions .btn{flex:1}
+}
+
 /* Preview + inner-page additions (Concept E) */
 .skip{
   position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
@@ -738,6 +763,174 @@ footer a{color:var(--on-navy);text-decoration:none}
 .list-links a:hover{border-color:var(--gold);background:#fff8eb}
 .two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
 @media (max-width:760px){.two-col{grid-template-columns:1fr}}
+
+/* --------------------------------------------------------------------------
+   WCAG AA contrast: dark-section links, kickers, placeholders, focus, status
+   -------------------------------------------------------------------------- */
+:root{
+  --gold-text:#7A4A00;      /* >= 6.5:1 on page backgrounds */
+  --fuchsia-text:#B51A5C;   /* >= 5.6:1 on page backgrounds */
+  --focus-ring:#7A4A00;
+}
+
+/* Light-background kickers were bright gold (~1.6:1). Use a darker gold. */
+.kicker{color:var(--gold-text)}
+.kicker-fusch,
+.panel-kicker,
+.quote b,
+.offer b,
+.card .more,
+.county-panel .more,
+.county-panel .more:hover,
+.county-panel .more:focus,
+.heater-promo--card .heater-promo-dates{
+  color:var(--fuchsia-text);
+}
+/* Bright gold is fine on navy surfaces */
+.hero .kicker,
+.band-navy .kicker,
+.proof .kicker,
+.cta-band .kicker,
+.heater-promo:not(.heater-promo--card) .kicker,
+footer .kicker,
+.footer-kicker{
+  color:var(--gold);
+}
+
+/* Links inside dark sections: gold, underlined, visible hover/focus.
+   iOS also auto-links phone numbers, so this must cover those too. */
+.cta-band a:not(.btn),
+.proof a:not(.btn),
+.band-navy a:not(.btn),
+.heater-promo:not(.heater-promo--card) a:not(.btn),
+footer a:not(.btn):not(.phone-lg),
+.legal a,
+.mockbar a{
+  color:var(--gold);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.cta-band a:not(.btn):hover,
+.cta-band a:not(.btn):focus,
+.cta-band a:not(.btn):focus-visible,
+.proof a:not(.btn):hover,
+.proof a:not(.btn):focus,
+.proof a:not(.btn):focus-visible,
+.band-navy a:not(.btn):hover,
+.band-navy a:not(.btn):focus,
+.band-navy a:not(.btn):focus-visible,
+.heater-promo:not(.heater-promo--card) a:not(.btn):hover,
+.heater-promo:not(.heater-promo--card) a:not(.btn):focus,
+.heater-promo:not(.heater-promo--card) a:not(.btn):focus-visible,
+footer a:not(.btn):hover,
+footer a:not(.btn):focus,
+footer a:not(.btn):focus-visible,
+.legal a:hover,
+.legal a:focus,
+.legal a:focus-visible{
+  color:#fff;
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+.phone-lg:hover,
+.phone-lg:focus,
+.phone-lg:focus-visible{
+  color:var(--gold);
+  text-decoration:underline;
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+/* Header phone already inverts to gold fill; give focus a solid 3:1 ring */
+.header-phone:focus-visible{
+  box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--navy);
+}
+
+/* Gold focus rings fail 3:1 on light backgrounds; use dark gold / navy */
+:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible{
+  outline:3px solid var(--focus-ring);
+  outline-offset:2px;
+}
+.btn:focus-visible{
+  outline:3px solid #fff;
+  box-shadow:0 0 0 6px var(--navy);
+}
+.btn-gold:focus-visible{
+  outline:3px solid var(--navy);
+  box-shadow:0 0 0 6px #fff;
+}
+.hero-book input:focus,
+.hero-book select:focus,
+.hero-book textarea:focus,
+.preview-form input:focus,
+.preview-form select:focus,
+.preview-form textarea:focus{
+  outline:3px solid var(--focus-ring);
+  outline-offset:1px;
+  border-color:var(--focus-ring);
+}
+.g-badge:focus,
+.g-badge:focus-visible{
+  outline:3px solid var(--navy);
+  outline-offset:2px;
+}
+
+/* Placeholders must meet 4.5:1 */
+::placeholder{color:#3A4658;opacity:1}
+::-webkit-input-placeholder{color:#3A4658;opacity:1}
+::-moz-placeholder{color:#3A4658;opacity:1}
+
+/* Status in the compare table: words + a contrast-safe color */
+.compare-table .no{color:var(--muted);font-weight:700}
+
+/* Decorative gold/fuchsia on light UI chrome stays as borders, not text */
+
+/* Light cards and panels inside a navy band must not inherit gold-on-navy link styles. */
+.band-navy .card a,
+.band-navy .card h3 a,
+.proof .card a,
+.proof .card h3 a{
+  color:var(--navy);
+  text-decoration:none;
+}
+.band-navy .card a:hover,
+.band-navy .card a:focus,
+.band-navy .card a:focus-visible,
+.band-navy .card h3 a:hover,
+.band-navy .card h3 a:focus,
+.proof .card a:hover,
+.proof .card a:focus,
+.proof .card a:focus-visible{
+  color:var(--navy-3);
+  text-decoration:underline;
+  outline:3px solid var(--focus-ring);
+  outline-offset:2px;
+}
+.band-navy .card .more,
+.proof .card .more,
+.card .more{
+  color:var(--fuchsia-text);
+  text-decoration:none;
+  font-weight:800;
+}
+.band-navy .card .more:hover,
+.band-navy .card .more:focus,
+.band-navy .card .more:focus-visible,
+.proof .card .more:hover,
+.proof .card .more:focus,
+.card .more:hover,
+.card .more:focus,
+.card .more:focus-visible{
+  color:var(--fuchsia-text);
+  text-decoration:underline;
+  outline:3px solid var(--focus-ring);
+  outline-offset:2px;
+}
+
+/* Promo price on the white card must not use bright gold (~1.8:1). Strip (navy) keeps gold. */
+.heater-promo--card .heater-promo-price{color:var(--gold-text)}
 
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
@@ -845,7 +1038,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 .compare-table tbody tr:nth-child(even){background:#f7f8fa}
 .compare-table td.is-popular{background:#fff8eb}
 .compare-table .yes{font-weight:800;color:var(--navy)}
-.compare-table .no{color:#8a93a0}
+.compare-table .no{color:var(--muted);font-weight:700}
 .compare-table .val{font-weight:700;color:var(--navy)}
 
 .faq-list{display:grid;gap:10px;max-width:860px}
