@@ -948,6 +948,64 @@ footer a:not(.btn):focus-visible,
 }
 .legal-note p{margin:0;}
 
+/* Unpublished draft review pages */
+.draft-banner{
+  background:var(--navy);
+  color:#fff;
+  padding:12px 16px;
+  text-align:center;
+  border-bottom:3px solid var(--gold, #d4a017);
+}
+.draft-banner p{margin:0 auto;max-width:70ch;font-size:1rem;line-height:1.45;}
+.draft-banner strong{color:#fff;font-weight:800;letter-spacing:.02em;}
+.draft-placeholder{
+  background:#F5F6F8;
+  border-left:4px solid var(--gold-text, #7A4A00);
+  padding:1rem 1.1rem;
+  margin:1.25rem 0;
+}
+.draft-placeholder p,.draft-placeholder li{color:var(--navy);}
+
+.hero-book .req{color:var(--fuchsia-text);}
+.hero-book-status:focus{outline:2px solid var(--focus-ring, #7A4A00);}
+
+.member-price-extra{
+  margin:14px 0 0;
+  font-size:1rem;
+  line-height:1.45;
+  color:#fff;
+}
+.member-price-extra a{
+  color:#F5C84C;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  font-weight:700;
+}
+.member-price-extra a:hover,
+.member-price-extra a:focus{
+  color:#fff;
+  outline:2px solid #F5C84C;
+  outline-offset:2px;
+}
+
+.plan-price-ask .ask{
+  display:block;
+  font-size:1.05rem;
+  font-weight:800;
+  color:var(--navy);
+  margin:0 0 4px;
+}
+.plan-price-ask .alt,
+.plan-price-ask .alt a{color:var(--gold-text);font-weight:700;}
+.plan-price-ask .alt a{text-decoration:underline;}
+.plan-price-ask .alt a:hover,
+.plan-price-ask .alt a:focus{color:var(--navy);}
+
+.pricing-lead .hero-book{max-width:100%;}
+@media (max-width:760px){
+  .pricing-lead.book-lower .wrap{grid-template-columns:1fr;gap:20px;}
+}
+
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
 .wrap-read{max-width:44em}

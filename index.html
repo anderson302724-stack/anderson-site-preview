@@ -443,6 +443,7 @@
               <p>Tell us your city and what you need. On the live site this will email the office with a clear subject and keep a backup copy. This preview does not send anything.</p>
             </div>
             <div class="hero-book-fields">
+              <input type="hidden" name="type" value="contact">
               <div class="hp" aria-hidden="true">
                 <label for="hero-book-website">Company website</label>
                 <input id="hero-book-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
@@ -516,9 +517,10 @@
             </figure>
             <div class="member-price">
               <p class="club">Premier Membership</p>
-              <p class="starting">Maintenance plans starting at</p>
-              <p class="price"><span class="amount">$21.99</span><span class="cadence">/mo</span></p>
+              <p class="starting">Plans starting at</p>
+              <p class="price"><span class="amount">$19.99</span><span class="cadence">/mo</span></p>
               <a class="btn btn-fuchsia" href="hvac-service-plans/">See all plans <span aria-hidden="true">→</span></a>
+              <p class="member-price-extra"><a href="#get-plan-pricing">Get plan pricing</a> — we’ll email you plan pricing. Or call 228.205.2708 or book for full plan pricing.</p>
             </div>
           </div>
           <div class="member-copy">
@@ -567,6 +569,68 @@
         </div>
       </div>
     </section>
+    <section class="book-lower pricing-lead" id="get-plan-pricing">
+      <div class="wrap">
+        <div>
+          <div class="kicker">Plan pricing</div>
+          <h2>Plans starting at $19.99/mo</h2>
+          <p>We’ll email you plan pricing. You can also call 228.205.2708 or book for full plan pricing.</p>
+        </div>
+        <div class="hero-book-col">
+          <form class="hero-book js-preview-form pricing-form" id="home-plan-pricing-form" action="#" method="post" novalidate data-preview-only="true" data-lead-type="plan-pricing" data-ml-group="Plan Pricing Leads">
+            <div class="hero-book-head">
+              <h2>Get plan pricing</h2>
+              <p>We’ll email you plan pricing.</p>
+            </div>
+            <div class="hero-book-fields">
+              <input type="hidden" name="type" value="plan-pricing">
+              <div class="hp" aria-hidden="true">
+                <label for="home-plan-pricing-website">Company website</label>
+                <input id="home-plan-pricing-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="home-plan-pricing-name">Name <span class="req">*</span></label>
+                  <input id="home-plan-pricing-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="home-plan-pricing-phone">Phone <span class="req">*</span></label>
+                  <input id="home-plan-pricing-phone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="home-plan-pricing-email">Email <span class="req">*</span></label>
+                  <input id="home-plan-pricing-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="home-plan-pricing-city">City or ZIP <span class="req">*</span></label>
+                  <input id="home-plan-pricing-city" name="city" type="text" autocomplete="address-level2" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="home-plan-pricing-plan">Plan interest <span class="req">*</span></label>
+                <select id="home-plan-pricing-plan" name="plan" required>
+                  <option value="">Select a plan</option>
+                  <option value="Bronze">Bronze</option>
+                  <option value="Silver">Silver</option>
+                  <option value="Gold">Gold</option>
+                  <option value="Not sure">Not sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="home-plan-pricing-message">Message <span class="opt">(optional)</span></label>
+                <textarea id="home-plan-pricing-message" name="message" rows="3"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold hero-book-submit">Get plan pricing</button>
+              <p class="hero-book-disclaimer">This is a design preview — the form is not connected and will not send a message or email. To reach the shop now, call 228.205.2708 or schedule online.</p>
+              <p class="hero-book-status" hidden role="status" tabindex="-1">Nothing was sent. This preview form is for design only. Please call 228.205.2708 or schedule online if you need plan pricing now.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
   </main>
   <footer>
     <div class="wrap">
