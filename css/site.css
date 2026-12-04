@@ -1333,6 +1333,25 @@ footer a:not(.btn){display:inline-block;min-height:24px;line-height:1.7;padding:
   .finance-qr{display:none}
 }
 
+/* What's included with a new install — decision list, not a hero badge */
+.install-included{
+  list-style:none;
+  margin:0 0 1.4rem;
+  padding:0;
+  background:#F3F4F6;
+  border:1px solid #E5E7EB;
+  border-radius:6px;
+  overflow:hidden;
+}
+.install-included li{
+  margin:0;
+  padding:12px 16px;
+  color:#0A1426;
+  line-height:1.5;
+  border-top:1px solid #E5E7EB;
+}
+.install-included li:first-child{border-top:0}
+
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
 .wrap-read{max-width:44em}
