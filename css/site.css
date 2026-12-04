@@ -187,7 +187,7 @@ footer a{color:var(--on-navy);text-decoration:none}
       position:relative;
       color:#fff;
       isolation:isolate;
-      overflow:visible;
+      overflow:hidden; /* keep the van inside the photo; do not straddle the white strip */
       z-index:4;
     }
     .hero-bg-pic, .hero-bg, picture.hero-bg-pic img{
@@ -205,11 +205,15 @@ footer a{color:var(--on-navy);text-decoration:none}
     }
     .hero-inner{
       position:relative;z-index:3;
-      display:grid;grid-template-columns:1.15fr minmax(300px,420px);
-      gap:28px;align-items:start;
-      padding:16px 0 24px;
+      display:grid;
+      grid-template-columns:1.15fr minmax(300px,420px);
+      grid-template-areas:"copy card" "van card";
+      gap:12px 28px;
+      align-items:stretch;
+      padding:16px 0 28px; /* bottom padding keeps tires + contact shadow in the photo */
     }
-    .hero-copy{padding-top:0;position:relative;z-index:3;max-width:20em}
+    .hero-copy{padding-top:0;position:relative;z-index:3;grid-area:copy;max-width:none}
+    .hero-card{grid-area:card;align-self:start}
     .hero h1{
       color:#fff;font-family:var(--font-heading);font-weight:800;
       font-size:clamp(1.7rem,2.6vw,2.5rem);
@@ -230,18 +234,21 @@ footer a{color:var(--on-navy);text-decoration:none}
     }
     .hero-call a:hover,.hero-call a:focus{color:var(--gold)}
     .hero-van, picture.hero-van{
-      position:absolute;z-index:2;pointer-events:none;
-      left:28%;right:auto;transform:none;
-      bottom:-28px;
-      width:min(420px,40vw);height:auto;
-      filter:drop-shadow(0 14px 16px rgba(0,0,0,.32));
+      grid-area:van;
+      position:relative;z-index:2;pointer-events:none;
+      left:auto;right:auto;bottom:auto;transform:none;
+      width:min(460px,100%);height:auto;
+      justify-self:start;align-self:end;
+      margin:8px 0 0;
+      padding-bottom:14px; /* room for the contact shadow */
+      filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));
     }
     picture.hero-van img{width:100%;height:auto;display:block;position:relative;z-index:1}
     picture.hero-van::after{
       content:"";position:absolute;z-index:0;pointer-events:none;
-      left:10%;width:78%;bottom:-8px;height:22px;
+      left:8%;width:84%;bottom:2px;height:20px;
       border-radius:50%;
-      background:radial-gradient(ellipse at center, rgba(0,0,0,.34) 0%, rgba(0,0,0,.12) 45%, rgba(0,0,0,0) 72%);
+      background:radial-gradient(ellipse at center, rgba(0,0,0,.4) 0%, rgba(0,0,0,.16) 48%, rgba(0,0,0,0) 72%);
     }
     .hero .actions{margin-top:18px}
     .trust-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding:0;list-style:none;color:var(--on-navy-2);font-size:13px;font-weight:700}
@@ -652,15 +659,17 @@ footer a{color:var(--on-navy);text-decoration:none}
 .book-lower .hero-book{margin:0}
 
 @media (max-width:1000px){
-  .hero-inner{grid-template-columns:1fr minmax(280px,380px);gap:20px}
-  .hero-van, picture.hero-van{width:min(340px,38vw);left:22%;right:auto}
+  .hero-inner{grid-template-columns:1fr minmax(280px,380px);gap:12px 20px}
+  .hero-van, picture.hero-van{width:min(400px,100%)}
   .brand-strip .wrap{padding-right:min(400px,36%)}
   .book-lower .wrap{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
-  .hero{min-height:0;overflow:visible}
+  .hero{min-height:0;overflow:hidden}
   .hero-inner{
-    grid-template-columns:1fr;padding:16px 0 16px;gap:16px;
+    grid-template-columns:1fr;
+    grid-template-areas:"copy" "card" "van";
+    padding:16px 0 16px;gap:16px;
   }
   .hero-copy{padding-top:4px;max-width:none}
   .hero-card{
@@ -668,11 +677,13 @@ footer a{color:var(--on-navy);text-decoration:none}
   }
   .hero-van, picture.hero-van{
     position:relative;
-    width:min(300px,82vw);
+    width:min(320px,86vw);
     left:auto;right:auto;transform:none;
     bottom:auto;
     display:block;
-    margin:8px auto 120px; /* clear the sticky mobile CTA so the van is fully visible */
+    justify-self:center;align-self:center;
+    margin:4px auto 120px; /* clear the sticky mobile CTA so the van is fully visible */
+    padding-bottom:16px;
   }
   .brand-strip{padding:22px 0 20px}
   .brand-strip .wrap{padding-right:0;justify-content:flex-start}
