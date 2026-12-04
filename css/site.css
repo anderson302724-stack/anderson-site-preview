@@ -200,27 +200,31 @@ footer a{color:var(--on-navy);text-decoration:none}
     .hero-bg-pic, .hero-bg, picture.hero-bg-pic img{
       position:absolute;inset:0;z-index:0;
       width:100%;height:100%;
-      object-fit:cover;object-position:center 42%;
+      object-fit:cover;object-position:center 46%;
       pointer-events:none;
     }
     picture.hero-bg-pic{display:block}
     .hero::after{
       content:"";
       position:absolute;inset:0;z-index:1;
+      /* Stronger on the left for AA text; lighter on the right so the Biloxi Bay Bridge stays visible. */
       background:
-        linear-gradient(100deg, rgba(14,27,51,.82) 0%, rgba(14,27,51,.68) 48%, rgba(14,27,51,.58) 100%);
+        linear-gradient(100deg, rgba(14,27,51,.80) 0%, rgba(14,27,51,.58) 46%, rgba(14,27,51,.34) 100%);
     }
     .hero-inner{
       position:relative;z-index:3;
       display:grid;
-      grid-template-columns:1.15fr minmax(300px,420px);
+      width:min(1140px, calc(100% - 40px));
+      max-width:1140px;
+      grid-template-columns:minmax(0,1fr) minmax(300px,400px);
       grid-template-areas:"copy card" "van card";
-      gap:12px 28px;
+      column-gap:56px; /* 48–64px so the card sits close to the H1, not drifting on wide screens */
+      row-gap:8px;
       align-items:stretch;
-      padding:16px 0 28px; /* bottom padding keeps tires + contact shadow in the photo */
+      padding:40px 0 36px; /* top: card is not flush with the nav; bottom: van stays in the photo */
     }
-    .hero-copy{padding-top:0;position:relative;z-index:3;grid-area:copy;max-width:none}
-    .hero-card{grid-area:card;align-self:start}
+    .hero-copy{padding-top:4px;position:relative;z-index:3;grid-area:copy;max-width:none}
+    .hero-card{grid-area:card;align-self:start;position:relative;z-index:5}
     .hero h1{
       color:#fff;font-family:var(--font-heading);font-weight:800;
       margin:0 0 16px;max-width:none;
@@ -269,11 +273,14 @@ footer a{color:var(--on-navy);text-decoration:none}
     .hero-call a:hover,.hero-call a:focus{color:var(--gold)}
     .hero-van, picture.hero-van{
       grid-area:van;
-      position:relative;z-index:2;pointer-events:none;
+      position:relative;z-index:3;pointer-events:none;
       left:auto;right:auto;bottom:auto;transform:none;
-      width:min(460px,100%);height:auto;
+      /* Width spans the copy column, the 56px gap, and ~44px under the card's bottom-left corner. */
+      width:calc(100% + 56px + 44px);
+      max-width:800px;
+      height:auto;
       justify-self:start;align-self:end;
-      margin:8px 0 0;
+      margin:4px 0 0;
       padding-bottom:14px; /* room for the contact shadow */
       filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));
     }
@@ -627,13 +634,13 @@ footer a{color:var(--on-navy);text-decoration:none}
 
 /* Condensed Haller-style homepage hero */
 .hero-card{
-  position:relative;z-index:4;
+  position:relative;z-index:5;
   background:#fff;color:var(--navy);
-  border-radius:8px;
+  border-radius:6px;
   padding:26px 24px 24px;
   box-shadow:0 20px 44px -16px rgba(0,0,0,.45);
-  margin-top:-28px;
-  margin-bottom:-140px;
+  margin-top:8px;
+  margin-bottom:0;
 }
 .hero-card h2{
   color:var(--navy);font-size:clamp(1.4rem,2.2vw,1.75rem);
@@ -679,7 +686,6 @@ footer a{color:var(--on-navy);text-decoration:none}
 .brand-strip .wrap{
   display:flex;align-items:center;justify-content:space-between;
   gap:24px 40px;flex-wrap:wrap;
-  padding-right:min(440px, 38%);
 }
 .brand-strip .g-badge{
   margin:0;padding:0;background:transparent;box-shadow:none;border-radius:0;
@@ -717,10 +723,19 @@ footer a{color:var(--on-navy);text-decoration:none}
 .book-lower .hero-book{margin:0}
 
 @media (max-width:1000px){
-  .hero-inner{grid-template-columns:1fr minmax(280px,380px);gap:12px 20px}
+  .hero-inner{
+    grid-template-columns:1fr;
+    grid-template-areas:"copy" "card" "van";
+    column-gap:0;row-gap:20px;
+    padding:28px 0 24px;
+    width:min(1140px, calc(100% - 36px));
+  }
   .hero h1 .hero-title{font-size:clamp(2.2rem,6.5vw,3.1rem)}
-  .hero-van, picture.hero-van{width:min(400px,100%)}
-  .brand-strip .wrap{padding-right:min(400px,36%)}
+  .hero-card{margin-top:0}
+  .hero-van, picture.hero-van{
+    width:min(400px,100%);
+    margin:4px 0 0;
+  }
   .book-lower .wrap{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
@@ -728,11 +743,13 @@ footer a{color:var(--on-navy);text-decoration:none}
   .hero-inner{
     grid-template-columns:1fr;
     grid-template-areas:"copy" "card" "van";
-    padding:16px 0 16px;gap:16px;
+    padding:20px 0 16px;gap:16px;
+    width:min(1140px, calc(100% - 28px));
   }
   .hero-copy{padding-top:4px;max-width:none}
   .hero-card{
-    margin-top:4px;margin-bottom:0;padding:22px 18px 20px;
+    margin-top:0;margin-bottom:0;padding:22px 18px 20px;
+    border-radius:6px;
   }
   .hero-van, picture.hero-van{
     position:relative;
@@ -789,7 +806,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 .heater-promo-actions{display:flex;flex-wrap:wrap;gap:10px}
 .heater-promo-actions .btn{min-height:44px}
 @media (min-width:761px){
-  .brand-strip + .heater-promo .wrap{padding-right:min(440px,40%)}
+  .brand-strip + .heater-promo .wrap{padding-right:0}
 }
 .heater-promo--card{background:#fff;color:var(--navy);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;margin:8px auto 24px;max-width:920px;box-shadow:var(--shadow)}
 .heater-promo--card .wrap{padding:22px 24px}
@@ -1382,6 +1399,17 @@ footer a:not(.btn){display:inline-block;min-height:24px;line-height:1.7;padding:
   line-height:1.55;
   color:#0A1426;
 }
+
+footer .photo-credit{
+  display:inline-block;
+  margin-top:8px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.45;
+  color:inherit;
+  opacity:.88;
+}
+footer .photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
