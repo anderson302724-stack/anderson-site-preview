@@ -235,7 +235,7 @@ footer a{color:var(--on-navy);text-decoration:none}
       display:block;
       font-size:clamp(.72rem,.62rem + .45vw,.86rem);
       font-weight:800;letter-spacing:.18em;text-transform:uppercase;
-      color:#FFD78A; /* gold light enough for AA on the dark left of the hero */
+      color:var(--kicker-on-dark, #50B6DC); /* logo diamond light blue; AA on the navy hero overlay */
       line-height:1.3;margin:0;
     }
     .hero h1 .hero-title{
@@ -340,7 +340,7 @@ footer a{color:var(--on-navy);text-decoration:none}
     .water-label{fill:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-body)}
     .map-panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);min-height:280px}
     .county-panel[hidden]{display:none}
-    .panel-kicker{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fuchsia)}
+    .panel-kicker{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--kicker-on-light, #B51A5C)}
     .county-panel h3{margin:0 0 6px;font-size:1.35rem}
     .county-panel h3 a{color:var(--navy);text-decoration:none}
     .county-panel h3 a:hover,.county-panel h3 a:focus{color:var(--navy-3);text-decoration:underline}
@@ -365,7 +365,7 @@ footer a{color:var(--on-navy);text-decoration:none}
     .band-navy{background:var(--navy);color:var(--on-navy)}
     .band-navy h2{color:#fff}
     .band-navy .sec-head p{color:var(--on-navy-2)}
-    .band-navy .kicker{color:var(--gold)}
+    .band-navy .kicker{color:var(--kicker-on-dark, #50B6DC)}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .card{background:var(--card);border:1px solid rgba(255,178,56,.25);border-top:3px solid var(--gold);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
     .card img{border-radius:12px;height:140px;width:100%;object-fit:cover;margin-bottom:12px}
@@ -863,13 +863,17 @@ footer a{color:var(--on-navy);text-decoration:none}
    WCAG AA contrast: dark-section links, kickers, placeholders, focus, status
    -------------------------------------------------------------------------- */
 :root{
-  --gold-text:#7A4A00;      /* >= 6.5:1 on page backgrounds */
-  --fuchsia-text:#B51A5C;   /* >= 5.6:1 on page backgrounds */
+  --gold-text:#7A4A00;      /* kept for non-kicker UI that already used it */
+  --fuchsia-text:#B51A5C;   /* AA shade of the CTA magenta; >= 5.6:1 on page backgrounds */
   --focus-ring:#7A4A00;
+  /* Logo diamond light blue — AA on navy / hero overlay. CTA pink and logo orange fail 4.5:1 on dark. */
+  --kicker-on-dark:#50B6DC;
+  /* CTA magenta, darkened to the existing fuchsia-text shade so it holds 4.5:1 on #EEF0F3 / white. Logo blue and orange fail on light. */
+  --kicker-on-light:#B51A5C;
 }
 
-/* Light-background kickers were bright gold (~1.6:1). Use a darker gold. */
-.kicker{color:var(--gold-text)}
+/* One kicker color on light sections, one on dark — no brown/gold eyebrows. */
+.kicker{color:var(--kicker-on-light)}
 .kicker-fusch,
 .panel-kicker,
 .quote b,
@@ -879,10 +883,10 @@ footer a{color:var(--on-navy);text-decoration:none}
 .county-panel .more:hover,
 .county-panel .more:focus,
 .heater-promo--card .heater-promo-dates{
-  color:var(--fuchsia-text);
+  color:var(--kicker-on-light);
 }
-/* Bright gold is fine on navy surfaces */
 .hero .kicker,
+.hero h1 .hero-kicker,
 .page-hero .kicker,
 .band-navy .kicker,
 .proof .kicker,
@@ -890,7 +894,7 @@ footer a{color:var(--on-navy);text-decoration:none}
 .heater-promo:not(.heater-promo--card) .kicker,
 footer .kicker,
 .footer-kicker{
-  color:#FFD78A; /* same gold as the home-hero eyebrow; AA on navy */
+  color:var(--kicker-on-dark);
 }
 
 /* Links inside dark sections: gold, underlined, visible hover/focus.
