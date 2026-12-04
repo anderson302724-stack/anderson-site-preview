@@ -301,23 +301,17 @@ footer a{color:var(--on-navy);text-decoration:none}
     .intro .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
     .intro h2{margin-bottom:10px}
     .handshake{
-      position:relative;min-height:280px;border-radius:20px;
-      border:1.5px dashed rgba(14,27,51,.28);background:var(--card);
-      display:grid;place-items:center;padding:48px 24px 28px;text-align:center;color:var(--muted);
-      box-shadow:var(--shadow);
+      position:relative;margin:0;padding:0;border:0;background:transparent;
+      border-radius:6px;overflow:hidden;min-height:0;box-shadow:var(--shadow);
     }
-    .handshake .ph-icon{
-      width:72px;height:72px;border-radius:50%;background:var(--navy);color:var(--gold);
-      display:grid;place-items:center;font-size:28px;font-weight:800;margin:0 auto 12px;
+    .handshake picture, .handshake img{
+      display:block;width:100%;height:auto;
     }
-    .handshake strong{display:block;color:var(--navy);font-size:1.05rem;margin-bottom:4px}
-    .handshake span{display:block;font-size:13px;max-width:28em;margin:0 auto}
-    .photo-tag{
-      position:absolute;left:12px;top:12px;
-      background:rgba(14,27,51,.86);color:#fff;border:1px solid rgba(255,178,56,.4);
-      font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-      padding:5px 9px;border-radius:8px;
+    .handshake img{
+      aspect-ratio:4/5;object-fit:cover;object-position:center 40%;
+      border-radius:6px;
     }
+    .photo-tag{display:none} /* retired "Photo to come" badge */
 
     .map-sec{background:#fff;padding:48px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .map-sec .sec-head{text-align:left;margin:0 0 22px;max-width:none}
@@ -478,7 +472,7 @@ footer a{color:var(--on-navy);text-decoration:none}
       .nav-drop ul{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:0 0 8px 10px}
       .hero h1 .hero-title{font-size:clamp(2.15rem,11vw,2.8rem)}
       .intro{padding:28px 0}
-      .handshake{min-height:220px}
+      .handshake img{aspect-ratio:4/5}
       .map-sec{padding:28px 0}
       .plans,.reviews,.cards,.meters,.map-fallback-grid{grid-template-columns:1fr}
       .member-acc > summary{grid-template-columns:1fr;gap:10px}

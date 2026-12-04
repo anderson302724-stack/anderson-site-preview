@@ -12,6 +12,15 @@
 - **Modifications:** Cropped to 16:9 (mostly trimming lower sand) and resized to 800 / 1200 / 1600 / 2400 px wide JPEG, WebP, and AVIF. A navy gradient overlay is applied in CSS for text contrast. The original file is kept at `media/hero/`.
 - **Attribution:** Also in the site footer, as required by CC BY-SA 4.0.
 
+
+## Home intro photo (in use)
+
+- **File:** `img/tech-clamp-meter-{600,900,1125}.{avif,webp,jpg}`
+- **Place / subject:** A technician’s hands using a Fieldpiece clamp meter to check electrical current at an HVAC unit. No faces are shown.
+- **Source:** Anderson Mechanical original photograph, company media library file `media/uploads/2025/12/IMG_6463.jpg`.
+- **License:** Used with the company’s own rights. No third-party license and no footer attribution required.
+- **Modifications:** Cropped to 4:5 (keeping the hands and meter) and resized for the web.
+
 ## Alternate licensed candidates considered (not used)
 
 These were verified on Wikimedia Commons and not used for the hero, so no attribution is required on the live pages.
