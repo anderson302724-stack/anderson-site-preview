@@ -838,6 +838,8 @@ footer a{color:var(--on-navy);text-decoration:none}
    the grid widens by the same 48px and stays centered, so left and right outer margins are equal. Real layout, no transforms. */
 @media (min-width:1180px){
   .hero-inner{width:min(1188px, calc(100% - 40px));max-width:1188px;margin-left:auto;margin-right:auto;column-gap:104px}
+  /* Van sits low in the photo, off the water: 38px down leaves ~12px above the white section. Offset only, no reflow. */
+  .hero-van, picture.hero-van{top:38px}
   /* Van keeps its previous size and position (copy column + 100px) so the lettering is not pushed under the card again. */
 }
 
