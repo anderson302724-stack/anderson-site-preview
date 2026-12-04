@@ -833,9 +833,12 @@ footer a{color:var(--on-navy);text-decoration:none}
 /* Membership now sits directly above How it works (both white): subtle divider */
 #membership + .how{border-top:1px solid var(--line)}
 
-/* Desktop-only hero (tablet and mobile unchanged): nudge the booking card right so the van's "THE HVAC AUTHORITY" lettering (the Y) shows. Transform only: no layout shift. */
+/* Desktop-only hero (tablet and mobile unchanged): the copy, van and booking card are one centered group.
+   The card sits 48px further right than before (gap 56px -> 104px) so the van's "THE HVAC AUTHORITY" Y shows;
+   the grid widens by the same 48px and stays centered, so left and right outer margins are equal. Real layout, no transforms. */
 @media (min-width:1180px){
-  .hero-card{transform:translateX(32px)}
+  .hero-inner{width:min(1188px, calc(100% - 40px));max-width:1188px;margin-left:auto;margin-right:auto;column-gap:104px}
+  /* Van keeps its previous size and position (copy column + 100px) so the lettering is not pushed under the card again. */
 }
 
 /* Preview + inner-page additions (Concept E) */
