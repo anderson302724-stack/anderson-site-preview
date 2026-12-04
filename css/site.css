@@ -843,6 +843,11 @@ footer a{color:var(--on-navy);text-decoration:none}
   /* Van keeps its previous size and position (copy column + 100px) so the lettering is not pushed under the card again. */
 }
 
+/* "Prefer to leave a message?" / request-form band: light orange tint from the brand orange #FFB238, so it separates from the grey proof band below. */
+.book-lower{background:#FFEBD0}
+/* Field borders in this band: #6B778A holds 4.4:1 on the white form card (WCAG 1.4.11 needs 3:1). */
+.book-lower input:not([type=hidden]):not([type=checkbox]):not([type=radio]),.book-lower select,.book-lower textarea{border-color:#6B778A}
+
 /* Preview + inner-page additions (Concept E) */
 .skip{
   position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
