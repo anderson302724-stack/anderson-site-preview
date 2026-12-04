@@ -227,3 +227,26 @@
     }
   });
 })();
+
+/* Homepage collapsed forms: aria-expanded + open when linked to the section. Details works without this. */
+(function () {
+  function sync(d) {
+    var s = d.querySelector("summary.form-disclose-btn");
+    if (!s) return;
+    s.setAttribute("aria-expanded", d.open ? "true" : "false");
+  }
+  function openForHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.matches("details.form-disclose") ? el : el.querySelector("details.form-disclose");
+    if (d) d.open = true;
+  }
+  document.querySelectorAll("details.form-disclose").forEach(function (d) {
+    sync(d);
+    d.addEventListener("toggle", function () { sync(d); });
+  });
+  openForHash();
+  window.addEventListener("hashchange", openForHash);
+})();

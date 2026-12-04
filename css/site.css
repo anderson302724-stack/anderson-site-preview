@@ -1409,6 +1409,57 @@ footer .photo-credit{
 }
 footer .photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 
+/* Collapsed lead forms on the homepage: one-line summary, expands in place. */
+.form-disclose{margin:0;}
+.form-disclose > .form-disclose-btn{
+  list-style:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  padding:10px 20px;
+  border-radius:6px;
+  border:1.5px solid #B51A5C;
+  background:#B51A5C;
+  color:#fff;
+  font:inherit;
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:.01em;
+  cursor:pointer;
+  box-sizing:border-box;
+}
+.form-disclose > .form-disclose-btn::-webkit-details-marker{display:none;}
+.form-disclose > .form-disclose-btn::marker{content:"";}
+.form-disclose > .form-disclose-btn:hover,
+.form-disclose > .form-disclose-btn:focus-visible{
+  background:#96154C;
+  border-color:#96154C;
+  color:#fff;
+  outline:3px solid #96154C;
+  outline-offset:3px;
+}
+.form-disclose-chevron{
+  display:inline-block;
+  width:.55em;
+  height:.55em;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(45deg);
+  transform-origin:center;
+  margin-top:-4px;
+}
+.form-disclose[open] > .form-disclose-btn .form-disclose-chevron{
+  transform:rotate(-135deg);
+  margin-top:4px;
+}
+.form-disclose-panel{padding-top:16px;}
+.form-disclose-panel .hero-book-col{min-width:0;}
+@media (prefers-reduced-motion:no-preference){
+  .form-disclose-chevron{transition:transform .15s ease, margin-top .15s ease;}
+}
+
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
 .wrap-read{max-width:44em}
