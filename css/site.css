@@ -843,8 +843,12 @@ footer a{color:var(--on-navy);text-decoration:none}
   /* Van keeps its previous size and position (copy column + 100px) so the lettering is not pushed under the card again. */
 }
 
-/* "Prefer to leave a message?" / request-form band: light orange tint from the brand orange #FFB238, so it separates from the grey proof band below. */
-.book-lower{background:#FFEBD0}
+/* "Prefer to leave a message?" / request-form band: the brand button gold #FFB238, with a soft navy hairline at each edge so the hand-off to the white/grey bands reads as deliberate. */
+.book-lower{background:#FFB238;border-top:1px solid rgba(14,27,51,.16);border-bottom:1px solid rgba(14,27,51,.16)}
+/* Magenta is 3.57:1 on gold (fails text), so the band's eyebrow and "Get started" go navy (9.55:1 on gold). */
+.book-lower .kicker{color:#0E1B33}
+.book-lower .form-disclose > .form-disclose-btn{background:#0E1B33;border-color:#0E1B33;color:#fff}
+.book-lower .form-disclose > .form-disclose-btn:hover,.book-lower .form-disclose > .form-disclose-btn:focus-visible{background:#22355C;border-color:#22355C;color:#fff;outline:3px solid #0E1B33;outline-offset:3px}
 /* Field borders in this band: #6B778A holds 4.4:1 on the white form card (WCAG 1.4.11 needs 3:1). */
 .book-lower input:not([type=hidden]):not([type=checkbox]):not([type=radio]),.book-lower select,.book-lower textarea{border-color:#6B778A}
 
