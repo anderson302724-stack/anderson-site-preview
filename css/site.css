@@ -173,6 +173,11 @@ footer a{color:var(--on-navy);text-decoration:none}
     /* Haller-matched corners: 6px (~25% of a pill). Scoped to this mock. */
     .btn, .menu-btn, .acc-cta, .offer, .plan .badge,
     .county-panel li a, .header-cta, .mob-cta .btn{border-radius:6px}
+    .menu-btn:focus-visible{
+      outline:3px solid #fff;
+      outline-offset:2px;
+      box-shadow:0 0 0 3px var(--navy);
+    }
     .header-ctas{display:flex;align-items:center;gap:10px;margin-left:8px;flex:none}
     .header-ctas .btn{min-height:44px;padding:8px 14px}
     /* Haller-style ribbon phone: large bold text, gold fill on hover/focus */
@@ -462,6 +467,11 @@ footer a{color:var(--on-navy);text-decoration:none}
     }
     @media (max-width:760px){
       .header-ctas{display:none}
+      .menu-btn{
+        display:grid;place-items:center;
+        margin-left:auto;flex:none;
+        width:44px;height:44px;min-width:44px;min-height:44px;
+      }
       nav.primary{
         display:none;position:absolute;top:100%;left:0;right:0;
         background:var(--navy);border-bottom:1px solid rgba(255,178,56,.35);
@@ -733,11 +743,11 @@ footer a{color:var(--on-navy);text-decoration:none}
   .book-lower .wrap{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
-  .hero{min-height:0;overflow:hidden}
+  .hero{min-height:0;overflow:visible} /* allow a slight, intentional overlap onto the white strip */
   .hero-inner{
     grid-template-columns:1fr;
     grid-template-areas:"copy" "card" "van";
-    padding:20px 0 16px;gap:16px;
+    padding:20px 0 0;gap:16px;
     width:min(1140px, calc(100% - 28px));
   }
   .hero-copy{padding-top:4px;max-width:none}
@@ -747,13 +757,15 @@ footer a{color:var(--on-navy);text-decoration:none}
   }
   .hero-van, picture.hero-van{
     position:relative;
-    width:min(320px,86vw);
+    width:min(300px,82vw);
+    max-width:300px;
     left:auto;right:auto;transform:none;
     bottom:auto;
     display:block;
-    justify-self:center;align-self:center;
-    margin:4px auto 120px; /* clear the sticky mobile CTA so the van is fully visible */
-    padding-bottom:16px;
+    justify-self:center;align-self:end;
+    margin:8px auto -20px; /* bottom-center of the photo; slight overlap onto the white section */
+    padding-bottom:8px;
+    z-index:5;
   }
   .brand-strip{padding:22px 0 20px}
   .brand-strip .wrap{padding-right:0;justify-content:flex-start}
