@@ -1273,6 +1273,66 @@ footer a:not(.btn){display:inline-block;min-height:24px;line-height:1.7;padding:
   .finance-benefits{grid-template-columns:1fr}
 }
 
+/* Official Synchrony apply button + 300x250 banner + desktop QR */
+.sync-apply-img{
+  display:inline-block;
+  line-height:0;
+  flex:none;
+}
+.sync-apply-img img{
+  display:block;
+  width:218px;
+  height:49px;
+}
+.finance-media{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  align-items:stretch;
+  margin:0 0 1.4rem;
+}
+.sync-banner{
+  display:block;
+  flex:none;
+  width:300px;
+  max-width:100%;
+  border-radius:6px;
+  overflow:hidden;
+  line-height:0;
+}
+.sync-banner img{
+  display:block;
+  width:300px;
+  max-width:100%;
+  height:auto;
+  border-radius:6px;
+}
+.finance-qr{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  box-sizing:border-box;
+  width:300px;
+  max-width:100%;
+  background:#F3F4F6;
+  border:1px solid #E5E7EB;
+  border-radius:6px;
+  padding:16px 18px 18px;
+  color:#0A1426;
+}
+.finance-qr p{margin:0 0 8px;color:#333;line-height:1.45}
+.finance-qr .finance-eyebrow{margin:0 0 6px;color:#334155}
+.finance-qr img{
+  display:block;
+  width:160px;
+  height:160px;
+  background:#fff;
+}
+@media (max-width:760px){
+  .finance-qr{display:none}
+}
+
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
 .wrap-read{max-width:44em}
