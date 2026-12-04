@@ -833,6 +833,11 @@ footer a{color:var(--on-navy);text-decoration:none}
 /* Membership now sits directly above How it works (both white): subtle divider */
 #membership + .how{border-top:1px solid var(--line)}
 
+/* Desktop-only hero (tablet and mobile unchanged): nudge the booking card right so the van's "THE HVAC AUTHORITY" lettering (the Y) shows. Transform only: no layout shift. */
+@media (min-width:1180px){
+  .hero-card{transform:translateX(32px)}
+}
+
 /* Preview + inner-page additions (Concept E) */
 .skip{
   position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
