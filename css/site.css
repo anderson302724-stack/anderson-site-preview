@@ -866,13 +866,14 @@ footer a{color:var(--on-navy);text-decoration:none}
 }
 /* Bright gold is fine on navy surfaces */
 .hero .kicker,
+.page-hero .kicker,
 .band-navy .kicker,
 .proof .kicker,
 .cta-band .kicker,
 .heater-promo:not(.heater-promo--card) .kicker,
 footer .kicker,
 .footer-kicker{
-  color:var(--gold);
+  color:#FFD78A; /* same gold as the home-hero eyebrow; AA on navy */
 }
 
 /* Links inside dark sections: gold, underlined, visible hover/focus.
