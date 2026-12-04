@@ -1190,6 +1190,89 @@ footer a:not(.btn){display:inline-block;min-height:24px;line-height:1.7;padding:
 }
 .guide-card p{margin:0;color:#333;line-height:1.5}
 
+/* Financing page + home strip: 6px, faint grey, AA text */
+.finance{
+  border-radius:6px;
+  background:#F3F4F6;
+  border:1px solid #E5E7EB;
+  border-top:3px solid var(--gold,#FFB238);
+  box-shadow:none;
+  color:#0A1426;
+}
+.finance h3,
+.finance p{color:#0A1426}
+.finance p{color:#333}
+.finance-eyebrow{
+  margin:0 0 6px;
+  font-size:.75rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:#334155;
+}
+.finance-apply-band,
+.finance-manage{
+  background:#F3F4F6;
+  border:1px solid #E5E7EB;
+  border-radius:6px;
+  padding:20px 20px 18px;
+  margin:0 0 1.25rem;
+  color:#0A1426;
+}
+.finance-apply-band > :first-child,
+.finance-manage > :first-child{margin-top:0}
+.finance-apply-band h2,
+.finance-manage h2,
+.article-body .finance-apply-band h2{
+  margin:0 0 .6rem;
+  font-size:1.45rem;
+  line-height:1.25;
+  color:#0A1426;
+}
+.finance-apply-band p,
+.finance-manage p{margin:0 0 .85rem;color:#333;line-height:1.55}
+.finance-ctas{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 14px;
+  margin:0 0 .85rem !important;
+}
+.finance-ctas .btn,
+.finance .btn{
+  border-radius:6px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
+.finance-benefits{
+  list-style:none;
+  margin:0 0 1.4rem;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.finance-benefits li{
+  background:#F3F4F6;
+  border:1px solid #E5E7EB;
+  border-radius:6px;
+  padding:14px 16px;
+  color:#0A1426;
+  line-height:1.45;
+}
+.finance-legal{
+  font-size:.92rem;
+  line-height:1.55;
+  color:#333;
+  margin:1.4rem 0 0;
+}
+@media (max-width:760px){
+  .finance-benefits{grid-template-columns:1fr}
+}
+
 /* Full maintenance / membership page + roomier plan cards (Concept E). */
 .wrap-plans{width:min(1280px,calc(100% - 36px));margin:0 auto}
 .wrap-read{max-width:44em}
