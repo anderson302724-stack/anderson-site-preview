@@ -234,9 +234,15 @@ footer a{color:var(--on-navy);text-decoration:none}
       left:28%;right:auto;transform:none;
       bottom:-28px;
       width:min(420px,40vw);height:auto;
-      filter:drop-shadow(0 16px 24px rgba(0,0,0,.45));
+      filter:drop-shadow(0 14px 16px rgba(0,0,0,.32));
     }
-    picture.hero-van img{width:100%;height:auto;display:block}
+    picture.hero-van img{width:100%;height:auto;display:block;position:relative;z-index:1}
+    picture.hero-van::after{
+      content:"";position:absolute;z-index:0;pointer-events:none;
+      left:10%;width:78%;bottom:-8px;height:22px;
+      border-radius:50%;
+      background:radial-gradient(ellipse at center, rgba(0,0,0,.34) 0%, rgba(0,0,0,.12) 45%, rgba(0,0,0,0) 72%);
+    }
     .hero .actions{margin-top:18px}
     .trust-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding:0;list-style:none;color:var(--on-navy-2);font-size:13px;font-weight:700}
     .trust-row li{display:flex;align-items:center;gap:6px}
