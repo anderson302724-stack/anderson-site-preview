@@ -374,15 +374,15 @@ footer a{color:var(--on-navy);text-decoration:none}
     .quote b{display:block;margin-top:8px;color:var(--fuchsia);font-size:13px;font-style:normal}
 
     .how{padding:40px 0;background:#fff}
-    .proof{background:var(--navy);color:var(--on-navy);padding:40px 0}
+    .proof{background:var(--bg);color:var(--navy);padding:40px 0;border-top:1px solid var(--line)}
     .proof .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center}
-    .proof-photo img{width:100%;height:280px;object-fit:cover;object-position:58% 70%;border-radius:20px;border:1px solid rgba(255,178,56,.35)}
-    .proof h2{color:#fff}
-    .proof .lede{color:var(--on-navy-2);margin:0 0 16px}
+    .proof-photo img{width:100%;height:280px;object-fit:cover;object-position:58% 70%;border-radius:6px;border:1px solid var(--line)}
+    .proof h2{color:var(--navy)}
+    .proof .lede{color:var(--navy);margin:0 0 16px}
     .meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .meter{background:rgba(255,255,255,.06);border:1px solid rgba(255,178,56,.22);border-top:3px solid var(--gold);border-radius:14px;padding:12px 14px}
-    .meter b{display:block;font-family:var(--font-heading);font-weight:700;font-size:1.65rem;color:#fff;line-height:1}
-    .meter span{display:block;font-size:12px;font-weight:700;color:var(--on-navy-2);margin-top:4px}
+    .meter{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:6px;padding:12px 14px}
+    .meter b,.meter .stat-count{display:block;font-family:var(--font-heading);font-weight:700;font-size:1.65rem;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;min-width:5ch}
+    .meter span{display:block;font-size:12px;font-weight:700;color:#3A4658;margin-top:4px}
 
     .membership{background:var(--bg);padding:36px 0 48px}
     .member-acc{
@@ -883,7 +883,6 @@ footer a{color:var(--on-navy);text-decoration:none}
 .hero h1 .hero-kicker,
 .page-hero .kicker,
 .band-navy .kicker,
-.proof .kicker,
 .cta-band .kicker,
 .heater-promo:not(.heater-promo--card) .kicker,
 footer .kicker,
@@ -894,7 +893,6 @@ footer .kicker,
 /* Links inside dark sections: gold, underlined, visible hover/focus.
    iOS also auto-links phone numbers, so this must cover those too. */
 .cta-band a:not(.btn),
-.proof a:not(.btn),
 .band-navy a:not(.btn),
 .heater-promo:not(.heater-promo--card) a:not(.btn),
 footer a:not(.btn):not(.phone-lg),
@@ -908,9 +906,6 @@ footer a:not(.btn):not(.phone-lg),
 .cta-band a:not(.btn):hover,
 .cta-band a:not(.btn):focus,
 .cta-band a:not(.btn):focus-visible,
-.proof a:not(.btn):hover,
-.proof a:not(.btn):focus,
-.proof a:not(.btn):focus-visible,
 .band-navy a:not(.btn):hover,
 .band-navy a:not(.btn):focus,
 .band-navy a:not(.btn):focus-visible,
@@ -1398,16 +1393,40 @@ footer a:not(.btn){display:inline-block;min-height:24px;line-height:1.7;padding:
   color:#0A1426;
 }
 
-footer .photo-credit{
-  display:inline-block;
+/* Muted footer credits: #6D7DA6 on footer #0A1426 is 4.50:1, the most subdued AA blue-grey. */
+footer .legal .photo-credit,
+footer .legal .site-credit{
+  display:block;
   margin-top:8px;
-  font-size:12px;
-  font-weight:600;
+  font-size:11px;
+  font-weight:500;
   line-height:1.45;
-  color:inherit;
-  opacity:.88;
+  color:#6D7DA6;
+  opacity:1;
 }
-footer .photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+footer .legal .site-credit{margin-top:6px;}
+footer .legal .photo-credit a,
+footer .legal .site-credit a{
+  color:#6D7DA6;
+  text-decoration:none;
+  text-underline-offset:.15em;
+  font-weight:500;
+}
+footer .legal .photo-credit a:hover,
+footer .legal .site-credit a:hover{
+  color:#6D7DA6;
+  text-decoration:underline;
+  outline:none;
+}
+footer .legal .photo-credit a:focus,
+footer .legal .photo-credit a:focus-visible,
+footer .legal .site-credit a:focus,
+footer .legal .site-credit a:focus-visible{
+  color:#6D7DA6;
+  text-decoration:underline;
+  outline:3px solid #6D7DA6;
+  outline-offset:3px;
+}
 
 /* Collapsed lead forms on the homepage: one-line summary, expands in place. */
 .form-disclose{margin:0;}
@@ -1671,7 +1690,31 @@ footer .photo-credit a{color:inherit;text-decoration:underline;text-underline-of
   font-size:14px;
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   gap:8px;
+}
+.member-price-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.member-price-actions .btn{margin:0;}
+.btn-logo-blue{
+  background:#50B6DC;
+  color:#0E1B33;
+  border-color:#50B6DC;
+  box-shadow:none;
+}
+.btn-logo-blue:hover,
+.btn-logo-blue:focus-visible{
+  background:#3AA3CC;
+  color:#0E1B33;
+  border-color:#3AA3CC;
+}
+.btn-logo-blue:focus-visible{
+  outline:3px solid #50B6DC;
+  outline-offset:3px;
 }
 .member-copy h2{
   margin:0 0 12px;

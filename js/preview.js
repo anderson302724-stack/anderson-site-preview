@@ -250,3 +250,67 @@
   openForHash();
   window.addEventListener("hashchange", openForHash);
 })();
+
+/* Home proof stats: count up once when scrolled into view. Final value stays in the HTML. */
+(function () {
+  var els = document.querySelectorAll(".stat-count");
+  if (!els.length) return;
+
+  function format(n, sample) {
+    var useComma = sample.indexOf(",") !== -1;
+    var rounded = Math.round(n);
+    if (!useComma) return String(rounded);
+    return String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function prefersReduced() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  els.forEach(function (el) {
+    var sample = (el.textContent || "").trim();
+    el.style.minWidth = sample.length + "ch";
+  });
+
+  if (prefersReduced()) return;
+
+  els.forEach(function (el) {
+    var sample = (el.textContent || "").trim();
+    var suffixMatch = sample.match(/^([\d,]+)(.*)$/);
+    el._statSample = sample;
+    el._statSuffix = suffixMatch ? suffixMatch[2] : "";
+    el._statTarget = parseInt(el.getAttribute("data-target") || sample.replace(/[^\d]/g, ""), 10) || 0;
+    el.textContent = format(0, sample) + el._statSuffix;
+  });
+
+  var duration = 1500;
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animate(el) {
+    if (el._statDone) return;
+    el._statDone = true;
+    var start = performance.now();
+    var target = el._statTarget;
+    var sample = el._statSample;
+    var suffix = el._statSuffix;
+    function frame(now) {
+      var t = Math.min(1, (now - start) / duration);
+      el.textContent = format(target * easeOut(t), sample) + suffix;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(animate);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      animate(entry.target);
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  els.forEach(function (el) { io.observe(el); });
+})();

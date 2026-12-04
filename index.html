@@ -443,8 +443,11 @@
               <p class="club">Premier Membership</p>
               <p class="starting">Plans starting at</p>
               <p class="price"><span class="amount">$19.99</span><span class="cadence">/mo</span></p>
-              <a class="btn btn-fuchsia" href="hvac-service-plans/">See all plans <span aria-hidden="true">→</span></a>
-              <p class="member-price-extra"><a href="#get-plan-pricing">Get plan pricing</a>, or call 228-205-2708 or book for full plan pricing.</p>
+              <div class="member-price-actions">
+                <a class="btn btn-fuchsia" href="hvac-service-plans/">See all plans <span aria-hidden="true">→</span></a>
+                <a class="btn btn-logo-blue" href="hvac-service-plans/#sign-up">Get started</a>
+              </div>
+              <p class="member-price-extra"><a href="hvac-service-plans/#get-plan-pricing">Get plan pricing</a>, or call 228-205-2708 or book for full plan pricing.</p>
             </div>
           </div>
           <div class="member-copy">
@@ -493,77 +496,6 @@
         </div>
       </div>
     </section>
-    <section class="book-lower pricing-lead" id="get-plan-pricing">
-      <div class="wrap">
-        <div>
-          <div class="kicker">Plan pricing</div>
-          <h2>Plans starting at $19.99/mo</h2>
-          <p>Call 228-205-2708 or book for full plan pricing. You can also leave your details below.</p>
-        </div>
-        <details class="form-disclose" id="home-plan-pricing-form-disclose">
-          <summary class="form-disclose-btn">
-            <span class="form-disclose-label">Get started</span>
-            <span class="form-disclose-chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="form-disclose-panel">
-        <div class="hero-book-col">
-          <form class="hero-book js-preview-form pricing-form" id="home-plan-pricing-form" action="#" method="post" novalidate data-preview-only="true" data-lead-type="plan-pricing" data-ml-group="Plan Pricing Leads">
-            <div class="hero-book-head">
-              <h2>Get plan pricing</h2>
-              <p>Tell us which plan you’re interested in. You can also call 228-205-2708 or schedule online.</p>
-            </div>
-            <div class="hero-book-fields">
-              <input type="hidden" name="type" value="plan-pricing">
-              <div class="hp" aria-hidden="true">
-                <label for="home-plan-pricing-website">Company website</label>
-                <input id="home-plan-pricing-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="row">
-                <div class="field">
-                  <label for="home-plan-pricing-name">Name <span class="req">*</span></label>
-                  <input id="home-plan-pricing-name" name="name" type="text" autocomplete="name" required>
-                </div>
-                <div class="field">
-                  <label for="home-plan-pricing-phone">Phone <span class="req">*</span></label>
-                  <input id="home-plan-pricing-phone" name="phone" type="tel" autocomplete="tel" required>
-                </div>
-              </div>
-              <div class="row">
-                <div class="field">
-                  <label for="home-plan-pricing-email">Email <span class="req">*</span></label>
-                  <input id="home-plan-pricing-email" name="email" type="email" autocomplete="email" required>
-                </div>
-                <div class="field">
-                  <label for="home-plan-pricing-city">City or ZIP <span class="req">*</span></label>
-                  <input id="home-plan-pricing-city" name="city" type="text" autocomplete="address-level2" required>
-                </div>
-              </div>
-              <div class="field">
-                <label for="home-plan-pricing-plan">Plan interest <span class="req">*</span></label>
-                <select id="home-plan-pricing-plan" name="plan" required>
-                  <option value="">Select a plan</option>
-                  <option value="Bronze">Bronze</option>
-                  <option value="Silver">Silver</option>
-                  <option value="Gold">Gold</option>
-                  <option value="Not sure">Not sure</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="home-plan-pricing-message">Message <span class="opt">(optional)</span></label>
-                <textarea id="home-plan-pricing-message" name="message" rows="3"></textarea>
-              </div>
-              <button type="submit" class="btn btn-gold hero-book-submit">Get plan pricing</button>
-              <p class="hero-book-disclaimer">This form is not connected yet and will not send a message or email. To get plan pricing now, call 228-205-2708 or schedule online.</p>
-              <p class="hero-book-status" hidden role="status" tabindex="-1">Nothing was sent. Please call 228-205-2708 or schedule online if you need plan pricing now.</p>
-            </div>
-          </form>
-        </div>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
     <section class="book-lower" id="book-a-call">
       <div class="wrap">
         <div>
@@ -646,8 +578,8 @@
           <h2>Real work, right here on the Coast.</h2>
           <p class="lede">We’re proud of a busy 2025 — and of staying a local, family-owned company our neighbors can call by name.</p>
           <div class="meters">
-            <div class="meter"><b>3,421</b><span>Completed work orders in 2025</span></div>
-            <div class="meter"><b>1,798</b><span>New customers in 2025</span></div>
+            <div class="meter"><b class="stat-count" data-target="3421">3,421</b><span>Completed work orders in 2025</span></div>
+            <div class="meter"><b class="stat-count" data-target="1798">1,798</b><span>New customers in 2025</span></div>
           </div>
         </div>
       </div>
@@ -684,7 +616,8 @@
       </div>
       <p class="legal">License #: AL 11080 / MS R19831 · Design preview, not the live site<br>
         <a href="about/">About</a> · <a href="contact/">Contact</a> · <a href="blog/">Tips &amp; Guides</a> · <a href="faq/">FAQ</a> · <a href="specials/">Specials</a> · <a href="reviews/">Reviews</a> · <a href="privacy-policy/">Privacy</a> · <a href="terms-and-conditions/">Terms</a><br>
-        <span class="photo-credit">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Palm_Tree_on_Front_Beach_in_front_of_the_Biloxi_Bay_Bridge.jpg">Palm tree on Front Beach in front of the Biloxi Bay Bridge</a>, Ocean Springs, Mississippi, by <a href="https://commons.wikimedia.org/wiki/User:Anably">Anably</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped and resized).</span></p>
+        <span class="photo-credit">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Palm_Tree_on_Front_Beach_in_front_of_the_Biloxi_Bay_Bridge.jpg">Palm tree on Front Beach in front of the Biloxi Bay Bridge</a>, Ocean Springs, Mississippi, by <a href="https://commons.wikimedia.org/wiki/User:Anably">Anably</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped and resized).</span>
+        <span class="site-credit"><a href="https://ideaflair.com" target="_blank" rel="noopener">Website by Ideaflair</a></span></p>
     </div>
   </footer>
   <div class="mob-cta">
