@@ -849,8 +849,27 @@ footer a{color:var(--on-navy);text-decoration:none}
 .book-lower .kicker{color:#0E1B33}
 .book-lower .form-disclose > .form-disclose-btn{background:#0E1B33;border-color:#0E1B33;color:#fff}
 .book-lower .form-disclose > .form-disclose-btn:hover,.book-lower .form-disclose > .form-disclose-btn:focus-visible{background:#22355C;border-color:#22355C;color:#fff;outline:3px solid #0E1B33;outline-offset:3px}
-/* Field borders in this band: #6B778A holds 4.4:1 on the white form card (WCAG 1.4.11 needs 3:1). */
-.book-lower input:not([type=hidden]):not([type=checkbox]):not([type=radio]),.book-lower select,.book-lower textarea{border-color:#6B778A}
+/* Field borders in this band: #3A4658 holds 9.6:1 on white and 5.4:1 on the gold band (WCAG 1.4.11 needs 3:1). */
+.book-lower input:not([type=hidden]):not([type=checkbox]):not([type=radio]),.book-lower select,.book-lower textarea{border-color:#3A4658}
+/* Gold band mini form (home): Name / Phone / Email + navy "Get started", from the old button's left edge to the content's right edge. */
+.book-lower .wrap{align-items:center}
+.mini-form{margin:0;min-width:0;width:100%}
+.mini-fields{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}
+.mini-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mini-field label{font-size:13px;font-weight:700;color:#0E1B33;line-height:1.2}
+.mini-field input{height:44px;width:100%;box-sizing:border-box;padding:0 12px;border:1.5px solid #3A4658;border-radius:6px;background:#fff;color:#0E1B33;font:inherit;font-size:15px}
+.mini-field input::placeholder{color:#5A6474;opacity:1}
+.mini-field input:focus-visible{outline:3px solid #0E1B33;outline-offset:2px}
+.mini-submit{height:44px;padding:0 20px;border-radius:6px;border:1.5px solid #0E1B33;background:#0E1B33;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.mini-submit:hover,.mini-submit:focus-visible{background:#22355C;border-color:#22355C;outline:3px solid #0E1B33;outline-offset:3px}
+.mini-note{margin:8px 0 0;font-size:12px;line-height:1.4;font-weight:600;color:#0E1B33}
+.mini-form .hero-book-status{margin-top:8px}
+/* Tablet and mobile: 2x2 grid, labels visually hidden (still read by screen readers), placeholders show the field name. */
+@media (max-width:1000px){
+  .mini-fields{grid-template-columns:1fr 1fr;gap:8px}
+  .mini-field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:760px){.book-lower .wrap{gap:16px}}
 
 /* Preview + inner-page additions (Concept E) */
 .skip{
