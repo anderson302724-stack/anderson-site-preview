@@ -55,13 +55,4 @@
   openMembership();
   window.addEventListener("hashchange", openMembership);
 
-  /* Mobile menu toggle */
-  const btn = document.querySelector(".menu-btn");
-  const nav = document.querySelector("nav.primary");
-  if (btn && nav) {
-    btn.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
 })();
