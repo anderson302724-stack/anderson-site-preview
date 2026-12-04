@@ -616,6 +616,7 @@ footer a{color:var(--on-navy);text-decoration:none}
   width:44px;height:44px;border-radius:6px;
 }
 .st-sched-close:hover,.st-sched-close:focus{background:rgba(255,178,56,.25);color:#FFB238;outline:none}
+.st-sched-close:focus-visible{outline:3px solid #FFB238;outline-offset:-3px}
 .st-sched-body{flex:1;min-height:0;background:#fff}
 .st-sched-body iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 
@@ -627,11 +628,14 @@ footer a{color:var(--on-navy);text-decoration:none}
 @media (max-width:760px){
   .hero-book .row{grid-template-columns:1fr}
   .hero-book-fields{padding:14px 14px 16px}
-  .st-sched-modal{padding:0}
+  .st-sched-modal{padding:0;background:#fff}
   .st-sched-dialog{
-    width:100vw;height:100dvh;height:100%;
-    border-radius:0;max-height:none;
+    width:100%;height:100%;height:100dvh;
+    border-radius:0;max-height:none;box-shadow:none;
   }
+  .st-sched-bar{height:56px}
+  .st-sched-close{width:48px;height:48px;font-size:32px}
+  .st-sched-body{overflow:hidden}
   .brand-marks li{font-size:1.2rem}
 }
 
@@ -825,6 +829,9 @@ footer a{color:var(--on-navy);text-decoration:none}
   .heater-promo-actions{width:100%}
   .heater-promo-actions .btn{flex:1}
 }
+
+/* Membership now sits directly above How it works (both white): subtle divider */
+#membership + .how{border-top:1px solid var(--line)}
 
 /* Preview + inner-page additions (Concept E) */
 .skip{

@@ -80,11 +80,14 @@
       (window.STWidgetManager.q = window.STWidgetManager.q || []).push(arguments);
     };
     window.STWidgetManager.l = 1 * new Date();
+    /* Queue init BEFORE the shim loads, exactly like ServiceTitan's install snippet.
+       Calling init after onload left the shim without an iframe, so every tap fell
+       back to the legacy go.servicetitan.com scheduler (thin, light font). */
+    window.STWidgetManager("init", ST_WIDGET_ID);
     var s = document.createElement("script");
     s.async = true;
     s.src = SHIM_SRC;
     s.onload = function () {
-      try { window.STWidgetManager("init", ST_WIDGET_ID); } catch (err) {}
       window.__stShimReady = true;
       var q = shimCallbacks || [];
       shimCallbacks = null;
@@ -119,7 +122,7 @@
         done(true);
         return;
       }
-      if (Date.now() - start > 900) {
+      if (Date.now() - start > 2500) {
         clearInterval(timer);
         done(false);
       }
